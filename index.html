@@ -55,7 +55,7 @@
     }
 
     .header {
-      padding: 16px 18px 12px;
+      padding: 16px 18px 14px;
       background: var(--bg);
       position: sticky;
       top: 0;
@@ -77,6 +77,12 @@
       letter-spacing: -0.02em;
       color: var(--text);
       margin: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .member-pill {
@@ -106,46 +112,20 @@
       font-weight: 700;
     }
 
-    .header-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toggle-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .lead-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      user-select: none;
-    }
-
     .switch {
-      width: 32px;
-      height: 18px;
+      width: 38px;
+      height: 22px;
       background: var(--border);
       border-radius: 999px;
       position: relative;
       transition: background 0.2s;
+      flex-shrink: 0;
     }
 
     .switch::after {
       content: '';
-      width: 12px;
-      height: 12px;
+      width: 16px;
+      height: 16px;
       background: #fff;
       border-radius: 50%;
       position: absolute;
@@ -156,14 +136,14 @@
     }
 
     .switch.active { background: var(--sage); }
-    .switch.active::after { transform: translateX(14px); }
+    .switch.active::after { transform: translateX(16px); }
 
     .points-badge {
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--sage);
       background: var(--sage-soft);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
     }
 
@@ -380,7 +360,7 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
 
-    .goal-card, .chart-card {
+    .goal-card, .chart-card, .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -557,6 +537,39 @@
       color: var(--text);
     }
 
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-row:first-of-type { border-top: none; padding-top: 4px; }
+
+    .setting-title { font-size: 0.9rem; font-weight: 700; margin: 0 0 2px; }
+    .setting-desc { font-size: 0.76rem; color: var(--text-muted); margin: 0; }
+
+    .lead-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: #9C6921;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .lock-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+
     .fab {
       position: fixed;
       bottom: 78px;
@@ -585,8 +598,8 @@
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 25;
     }
 
@@ -597,15 +610,15 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 2px;
     }
 
     .nav-btn.active { color: var(--sage); }
-    .nav-icon { font-size: 1.15rem; }
+    .nav-icon { font-size: 1.12rem; }
 
     .overlay {
       position: fixed;
@@ -711,24 +724,14 @@
     <header class="header">
       <div class="header-top">
         <h1 class="brand">The Last Time I...</h1>
-        <button class="member-pill" onclick="openMemberSwitcher()">
-          <span id="activeAvatar" class="avatar-dot">A</span>
-          <span id="activeName">Alex</span>
-          <span>▾</span>
-        </button>
-      </div>
-      <div class="header-controls">
-        <div class="toggle-group">
-          <div class="lead-toggle" onclick="toggleLeadMode()">
-            <div id="leadSwitch" class="switch"></div>
-            <span>Lead</span>
-          </div>
-          <div class="lead-toggle" onclick="toggleGamification()">
-            <div id="gameSwitch" class="switch"></div>
-            <span>Game</span>
-          </div>
+        <div class="header-right">
+          <div id="activePoints" class="points-badge">0 pts</div>
+          <button class="member-pill" onclick="openMemberSwitcher()">
+            <span id="activeAvatar" class="avatar-dot">A</span>
+            <span id="activeName">Alex</span>
+            <span>▾</span>
+          </button>
         </div>
-        <div id="activePoints" class="points-badge">0 pts</div>
       </div>
     </header>
 
@@ -743,11 +746,15 @@
       </button>
       <button id="navLeaderboard" class="nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">
         <span class="nav-icon">🏆</span>
-        <span>Leaderboard</span>
+        <span>Board</span>
       </button>
       <button class="nav-btn" data-tab="activity" onclick="switchTab('activity')">
         <span class="nav-icon">🕒</span>
         <span>Activity</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
       </button>
     </nav>
   </div>
@@ -855,7 +862,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'the_last_time_i_v5';
+    const STORAGE_KEY = 'the_last_time_i_v6';
     const PALETTE = ['#6B8E78', '#C97A63', '#6B8299', '#D4A056', '#8E7899', '#5F8F8B'];
 
     function todayIsoStr() {
@@ -869,7 +876,8 @@
         activeTab: 'tasks',
         activeDivision: 'All',
         activeMemberId: 'm1',
-        leadMode: false,
+        leadMemberId: 'm1',
+        leadToolsEnabled: true,
         gamificationEnabled: true,
         showCompletedOneTime: false,
         leaderboardPeriod: 'month',
@@ -879,10 +887,10 @@
         selectedBucketIdx: null,
         familyGoal: 'Winner picks Friday night takeout & movie 🍕',
         members: [
-          { id: 'm1', name: 'Alex', color: '#6B8E78', role: 'lead' },
-          { id: 'm2', name: 'Alyssa', color: '#C97A63', role: 'member' },
-          { id: 'm3', name: 'Leo', color: '#6B8299', role: 'member' },
-          { id: 'm4', name: 'Maya', color: '#D4A056', role: 'member' }
+          { id: 'm1', name: 'Alex', color: '#6B8E78' },
+          { id: 'm2', name: 'Alyssa', color: '#C97A63' },
+          { id: 'm3', name: 'Leo', color: '#6B8299' },
+          { id: 'm4', name: 'Maya', color: '#D4A056' }
         ],
         tasks: [
           { id: 't1', title: 'Oil change', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-24', assignee: 'm1', basePoints: 50, notes: '98,850 miles — schedule a change when you get to 104k~' },
@@ -920,10 +928,16 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
-        const v4 = localStorage.getItem('the_last_time_i_v4');
-        if (v4) {
-          const parsed = JSON.parse(v4);
-          return { ...defaultState(), ...parsed, gamificationEnabled: parsed.gamificationEnabled !== false };
+        const v5 = localStorage.getItem('the_last_time_i_v5');
+        if (v5) {
+          const parsed = JSON.parse(v5);
+          return {
+            ...defaultState(),
+            ...parsed,
+            leadMemberId: parsed.leadMemberId || parsed.activeMemberId || 'm1',
+            leadToolsEnabled: parsed.leadToolsEnabled !== false,
+            gamificationEnabled: parsed.gamificationEnabled !== false
+          };
         }
       } catch (e) {}
       return defaultState();
@@ -931,6 +945,10 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isCurrentMemberLead() {
+      return state.activeMemberId === state.leadMemberId;
     }
 
     function getMember(id) {
@@ -1186,8 +1204,6 @@
       av.textContent = active.name.charAt(0).toUpperCase();
       av.style.background = active.color;
       document.getElementById('activeName').textContent = active.name;
-      document.getElementById('leadSwitch').classList.toggle('active', state.leadMode);
-      document.getElementById('gameSwitch').classList.toggle('active', state.gamificationEnabled);
 
       const ptsBadge = document.getElementById('activePoints');
       ptsBadge.style.display = state.gamificationEnabled ? 'inline-block' : 'none';
@@ -1197,10 +1213,10 @@
       const bottomNav = document.getElementById('bottomNav');
       if (state.gamificationEnabled) {
         navLb.style.display = 'flex';
-        bottomNav.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        bottomNav.style.gridTemplateColumns = 'repeat(4, 1fr)';
       } else {
         navLb.style.display = 'none';
-        bottomNav.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        bottomNav.style.gridTemplateColumns = 'repeat(3, 1fr)';
         if (state.activeTab === 'leaderboard') state.activeTab = 'tasks';
       }
 
@@ -1212,23 +1228,6 @@
       state.activeTab = tab;
       saveState();
       render();
-    }
-
-    function toggleLeadMode() {
-      state.leadMode = !state.leadMode;
-      saveState();
-      render();
-      showToast(state.leadMode ? 'Household Lead Mode ON' : 'Household Lead Mode OFF');
-    }
-
-    function toggleGamification() {
-      state.gamificationEnabled = !state.gamificationEnabled;
-      if (!state.gamificationEnabled && state.activeTab === 'leaderboard') {
-        state.activeTab = 'tasks';
-      }
-      saveState();
-      render();
-      showToast(state.gamificationEnabled ? 'Gamification ON' : 'Gamification OFF (chill tracker mode)');
     }
 
     function setDivision(div) {
@@ -1247,7 +1246,8 @@
       const main = document.getElementById('mainContent');
       if (state.activeTab === 'tasks') renderTasks(main);
       else if (state.activeTab === 'leaderboard') renderLeaderboard(main);
-      else renderActivity(main);
+      else if (state.activeTab === 'activity') renderActivity(main);
+      else renderProfile(main);
     }
 
     function renderTasks(container) {
@@ -1257,6 +1257,7 @@
       ).join('');
 
       const completedCount = state.tasks.filter(t => t.mode === 'one_time' && t.completed).length;
+      const canNudge = isCurrentMemberLead() && state.leadToolsEnabled;
 
       const filtered = state.tasks.filter(t => {
         if (t.mode === 'one_time' && t.completed && !state.showCompletedOneTime) return false;
@@ -1321,7 +1322,7 @@
               ${t.notes ? `<div class="task-note-preview">📝 ${t.notes}</div>` : ''}
               <div class="task-actions" onclick="event.stopPropagation()">
                 ${actionBtn}
-                ${state.leadMode && !t.completed && !loggedToday ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
+                ${canNudge && !t.completed && !loggedToday ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
               </div>
             </div>
           `;
@@ -1344,6 +1345,7 @@
       const first = ranked[0];
       const second = ranked[1];
       const third = ranked[2];
+      const canEditGoal = isCurrentMemberLead() && state.leadToolsEnabled;
 
       const podiumHtml = `
         <div class="podium">
@@ -1373,7 +1375,7 @@
           <div class="rank-num">#${idx + 1}</div>
           <div class="avatar-dot" style="background:${m.color};width:32px;height:32px;font-size:0.85rem;">${m.name[0]}</div>
           <div class="rank-info">
-            <div class="rank-name">${m.name}</div>
+            <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
             <div class="rank-sub">${m.early} Early Bird bonus${m.early === 1 ? '' : 'es'}</div>
           </div>
           <div style="font-weight:700;color:var(--sage);">${m.pts} pts</div>
@@ -1390,13 +1392,12 @@
         <div class="goal-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="goal-label">Family Goal / Reward</div>
-            ${state.leadMode ? `<button class="btn btn-secondary" style="padding:4px 8px;font-size:0.72rem;" onclick="editGoal()">Edit</button>` : ''}
+            ${canEditGoal ? `<button class="btn btn-secondary" style="padding:4px 8px;font-size:0.72rem;" onclick="editGoal()">Edit</button>` : ''}
           </div>
           <p class="goal-text">${state.familyGoal}</p>
         </div>
         ${podiumHtml}
         ${rowsHtml}
-        <button class="btn btn-secondary" style="width:100%;margin-top:8px;" onclick="openMemberSwitcher()">+ Add / Switch Family Member</button>
       `;
     }
 
@@ -1407,6 +1408,7 @@
     }
 
     function editGoal() {
+      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can edit the goal.');
       const next = prompt('Update Family Goal / Reward:', state.familyGoal);
       if (next && next.trim()) {
         state.familyGoal = next.trim();
@@ -1433,8 +1435,105 @@
         `;
       }).join('');
 
-      container.innerHTML = (html || '<p style="text-align:center;color:var(--text-muted);">No activity yet.</p>') +
-        `<button class="reset-link" onclick="resetDemoData()">Reset Demo Data</button>`;
+      container.innerHTML = html || '<p style="text-align:center;color:var(--text-muted);">No activity yet.</p>';
+    }
+
+    function renderProfile(container) {
+      const active = getMember(state.activeMemberId);
+      const lead = getMember(state.leadMemberId);
+      const isLead = isCurrentMemberLead();
+
+      const memberOptions = state.members.map(m =>
+        `<option value="${m.id}" ${m.id === state.leadMemberId ? 'selected' : ''}>${m.name}</option>`
+      ).join('');
+
+      container.innerHTML = `
+        <div class="profile-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="avatar-dot" style="background:${active.color};width:44px;height:44px;font-size:1.1rem;">${active.name[0]}</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:1rem;">${active.name}${isLead ? '<span class="lead-badge">Lead</span>' : ''}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${state.gamificationEnabled ? `${getMemberPoints(active.id, 'all')} pts all-time · ` : ''}Current Lead: ${lead.name}</div>
+            </div>
+            <button class="btn btn-secondary" onclick="openMemberSwitcher()">Switch</button>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h3 class="chart-title" style="margin-bottom:10px;">Household Lead & Game Settings</h3>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Who Is the Household Lead?</label>
+            <select onchange="setLeadMember(this.value)">${memberOptions}</select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Game Version (Leaderboard & Points)</p>
+              <p class="setting-desc">Show points, Early Bird bonuses, and the Board tab.</p>
+            </div>
+            <button class="switch ${state.gamificationEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" ${!isLead ? 'disabled' : ''} onclick="toggleGamification()" aria-label="Toggle Game Version"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <p class="setting-title">Lead Nudges & Goal Edits</p>
+              <p class="setting-desc">Enable Gentle Nudge buttons and family reward editing.</p>
+            </div>
+            <button class="switch ${state.leadToolsEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" ${!isLead ? 'disabled' : ''} onclick="toggleLeadTools()" aria-label="Toggle Lead Tools"></button>
+          </div>
+
+          ${!isLead ? `<div class="lock-note">Switch to <strong>${lead.name}</strong> (or change the Lead above) to toggle Game Version or Lead tools.</div>` : ''}
+        </div>
+
+        <div class="profile-card">
+          <h3 class="chart-title" style="margin-bottom:10px;">Family Members</h3>
+          ${state.members.map(m => `
+            <div class="rank-row" style="margin-bottom:6px;">
+              <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${m.name[0]}</div>
+              <div class="rank-info">
+                <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
+              </div>
+              ${m.id !== state.activeMemberId ? `<button class="btn btn-secondary" style="padding:5px 10px;font-size:0.74rem;" onclick="selectMember('${m.id}')">Use</button>` : '<span style="font-size:0.74rem;color:var(--sage);font-weight:700;">Active</span>'}
+            </div>
+          `).join('')}
+          <div class="field" style="margin-top:10px;margin-bottom:0;">
+            <div style="display:flex;gap:8px;">
+              <input id="profileAddMemberName" type="text" placeholder="Add family member" />
+              <button class="btn btn-secondary" onclick="addFamilyMemberFromProfile()">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="reset-link" onclick="resetDemoData()">Reset Demo Data</button>
+      `;
+    }
+
+    function setLeadMember(memberId) {
+      state.leadMemberId = memberId;
+      saveState();
+      const lead = getMember(memberId);
+      render();
+      showToast(`${lead.name} is now the Household Lead`);
+    }
+
+    function toggleGamification() {
+      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can change Game Version.');
+      state.gamificationEnabled = !state.gamificationEnabled;
+      if (!state.gamificationEnabled && state.activeTab === 'leaderboard') {
+        state.activeTab = 'tasks';
+      }
+      saveState();
+      render();
+      showToast(state.gamificationEnabled ? 'Game Version ON' : 'Game Version OFF');
+    }
+
+    function toggleLeadTools() {
+      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can toggle Lead tools.');
+      state.leadToolsEnabled = !state.leadToolsEnabled;
+      saveState();
+      render();
+      showToast(state.leadToolsEnabled ? 'Lead tools ON' : 'Lead tools OFF');
     }
 
     function logTaskDone(taskId, customNote = '') {
@@ -1502,6 +1601,7 @@
     }
 
     function sendGentleNudge(taskId) {
+      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can send nudges.');
       const task = state.tasks.find(t => t.id === taskId);
       const assignee = getMember(task.assignee);
       const targetLabel = assignee.isGeneral ? 'the household (General)' : assignee.name;
@@ -1661,7 +1761,7 @@
         <div class="rank-row" style="cursor:pointer;" onclick="selectMember('${m.id}')">
           <div class="avatar-dot" style="background:${m.color};width:34px;height:34px;font-size:0.9rem;">${m.name[0]}</div>
           <div class="rank-info">
-            <div class="rank-name">${m.name}</div>
+            <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
             ${state.gamificationEnabled ? `<div class="rank-sub">${getMemberPoints(m.id, 'all')} pts all-time</div>` : ''}
           </div>
           ${m.id === state.activeMemberId ? '<span style="color:var(--sage);font-weight:700;">Active</span>' : ''}
@@ -1683,12 +1783,26 @@
       state.members.push({
         id: 'm' + Date.now(),
         name,
-        color: PALETTE[state.members.length % PALETTE.length],
-        role: 'member'
+        color: PALETTE[state.members.length % PALETTE.length]
       });
       document.getElementById('addMemberName').value = '';
       saveState();
       openMemberSwitcher();
+      render();
+      showToast(`Added ${name}!`);
+    }
+
+    function addFamilyMemberFromProfile() {
+      const input = document.getElementById('profileAddMemberName');
+      const name = input.value.trim();
+      if (!name) return;
+      state.members.push({
+        id: 'm' + Date.now(),
+        name,
+        color: PALETTE[state.members.length % PALETTE.length]
+      });
+      input.value = '';
+      saveState();
       render();
       showToast(`Added ${name}!`);
     }
