@@ -215,6 +215,7 @@
     }
 
     .task-card:active { transform: scale(0.99); }
+    .task-card.done-card { opacity: 0.72; background: var(--surface-soft); }
 
     .task-top {
       display: flex;
@@ -251,6 +252,7 @@
     .mode-calendar { background: var(--slate-soft); color: var(--slate); }
     .mode-interval { background: var(--sage-soft); color: var(--sage); }
     .mode-log_only { background: var(--surface-soft); color: var(--text-muted); }
+    .mode-one_time { background: var(--amber-soft); color: #9C6921; }
 
     .owner-pill {
       font-size: 0.7rem;
@@ -279,6 +281,7 @@
     .status-soon { background: var(--amber-soft); color: #A67328; }
     .status-overdue { background: var(--terra-soft); color: var(--terra); }
     .status-log { background: var(--surface-soft); color: var(--text-muted); }
+    .status-done { background: var(--sage-soft); color: var(--sage); }
 
     .task-note-preview {
       font-size: 0.8rem;
@@ -333,6 +336,14 @@
     .btn-nudge { background: var(--amber-soft); color: #9C6921; }
     .btn-danger { background: var(--terra-soft); color: var(--terra); }
 
+    .archive-toggle {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
     .period-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -359,12 +370,18 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
 
-    .goal-card {
-      background: linear-gradient(135deg, #EAF1EC 0%, #FAF1E2 100%);
+    .goal-card, .chart-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .goal-card {
+      background: linear-gradient(135deg, #EAF1EC 0%, #FAF1E2 100%);
+      box-shadow: none;
     }
 
     .goal-label {
@@ -381,6 +398,63 @@
       font-size: 1.05rem;
       font-weight: 600;
       margin: 0;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 2px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .mini-toggle button {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mini-toggle button.active {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .chart-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-stats strong { color: var(--text); }
+
+    .chart-svg {
+      width: 100%;
+      height: 168px;
+      display: block;
+      overflow: visible;
     }
 
     .podium {
@@ -675,7 +749,7 @@
       <h2>Add a Task</h2>
       <div class="field">
         <label>Task Name</label>
-        <input id="newTitle" type="text" placeholder="e.g., Replace AC filter" />
+        <input id="newTitle" type="text" placeholder="e.g., Replace AC filter or Clean out hall closet" />
       </div>
       <div class="field-row">
         <div class="field">
@@ -699,6 +773,7 @@
         <select id="newMode" onchange="toggleNewModeFields()">
           <option value="interval">Interval-Based (Rolling countdown)</option>
           <option value="calendar">Calendar-Based (Fixed day of month)</option>
+          <option value="one_time">One-Time Task (Archives when done)</option>
           <option value="log_only">Log-Only (Just remembering)</option>
         </select>
       </div>
@@ -721,15 +796,23 @@
         <label>Day of Month (1–31)</label>
         <input id="newDayOfMonth" type="number" min="1" max="31" value="25" />
       </div>
+      <div id="newOneTimeFields" class="field" style="display:none;">
+        <label>Target Due Date (Optional)</label>
+        <input id="newDueDate" type="date" />
+      </div>
       <div class="field-row">
         <div class="field">
           <label>Assign To</label>
           <select id="newAssignee"></select>
         </div>
         <div class="field">
-          <label>Last Done Date</label>
-          <input id="newLastDone" type="date" />
+          <label>Base Points</label>
+          <input id="newPoints" type="number" min="1" max="500" placeholder="Auto (25 / 10)" />
         </div>
+      </div>
+      <div class="field">
+        <label>Last Done Date</label>
+        <input id="newLastDone" type="date" />
       </div>
       <div class="field">
         <label>Notes / Milestone</label>
@@ -756,7 +839,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'the_last_time_i_v1';
+    const STORAGE_KEY = 'the_last_time_i_v3';
     const PALETTE = ['#6B8E78', '#C97A63', '#6B8299', '#D4A056', '#8E7899', '#5F8F8B'];
 
     function defaultState() {
@@ -767,7 +850,12 @@
         activeDivision: 'All',
         activeMemberId: 'm1',
         leadMode: false,
+        showCompletedOneTime: false,
         leaderboardPeriod: 'month',
+        historyGranularity: 'week',
+        historyMetric: 'points',
+        historyMemberId: 'all',
+        selectedBucketIdx: null,
         familyGoal: 'Winner picks Friday night takeout & movie 🍕',
         members: [
           { id: 'm1', name: 'Alex', color: '#6B8E78', role: 'lead' },
@@ -776,26 +864,31 @@
           { id: 'm4', name: 'Maya', color: '#D4A056', role: 'member' }
         ],
         tasks: [
-          { id: 't1', title: 'Oil change', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-24', assignee: 'm1', notes: '98,850 miles — schedule a change when you get to 104k~' },
-          { id: 't2', title: 'Tire rotation', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-12', assignee: 'm1', notes: 'Done at Discount Tire' },
-          { id: 't3', title: 'Replaced wiper blades', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 12, everyUnit: 'months', lastDone: '2026-11-13', assignee: null, notes: '' },
-          { id: 't4', title: 'Filled car’s oil', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: 'm1', notes: 'Topped off oil level' },
-          { id: 't5', title: 'Tires filled', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: null, notes: 'Checked PSI on all four tires' },
-          { id: 't6', title: 'Car wash', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: null, notes: '' },
-          { id: 't7', title: 'Interior vacuum', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: 'm3', notes: '' },
-          { id: 't8', title: 'Wash bed sheets', division: 'Home & Living', subcat: 'Bedroom', mode: 'interval', everyNum: 4, everyUnit: 'weeks', lastDone: '2026-12-10', assignee: 'm2', notes: 'Warm cycle, extra rinse' },
-          { id: 't9', title: 'Replace AC filter', division: 'Home & Living', subcat: 'HVAC & Utility', mode: 'interval', everyNum: 90, everyUnit: 'days', lastDone: '2026-10-05', assignee: null, notes: 'Size 20x25x1 MERV 11' },
-          { id: 't10', title: 'Streaming bundle auto-bill', division: 'Finance & Bills', subcat: 'Subscriptions', mode: 'calendar', dayOfMonth: 25, lastDone: '2026-11-25', assignee: 'm2', notes: 'Auto-charged on the 25th every month' },
-          { id: 't11', title: 'Artie & Arcito monthly preventative', division: 'Pets', subcat: 'Health', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-02', assignee: 'm4', notes: 'Give with evening dinner' },
-          { id: 't12', title: 'Back up hard drives', division: 'Work & Admin', subcat: 'Tech', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-18', assignee: 'm1', notes: 'Sync archive folder to external SSD' }
+          { id: 't1', title: 'Oil change', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-24', assignee: 'm1', basePoints: 50, notes: '98,850 miles — schedule a change when you get to 104k~' },
+          { id: 't2', title: 'Tire rotation', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-12', assignee: 'm1', basePoints: 30, notes: 'Done at Discount Tire' },
+          { id: 't3', title: 'Replaced wiper blades', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 12, everyUnit: 'months', lastDone: '2026-11-13', assignee: null, basePoints: 20, notes: '' },
+          { id: 't4', title: 'Filled car’s oil', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: 'm1', basePoints: 10, notes: 'Topped off oil level' },
+          { id: 't5', title: 'Tires filled', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: null, basePoints: 10, notes: 'Checked PSI on all four tires' },
+          { id: 't6', title: 'Car wash', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: null, basePoints: 15, notes: '' },
+          { id: 't7', title: 'Interior vacuum', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: 'm3', basePoints: 20, notes: '' },
+          { id: 't8', title: 'Wash bed sheets', division: 'Home & Living', subcat: 'Bedroom', mode: 'interval', everyNum: 4, everyUnit: 'weeks', lastDone: '2026-12-10', assignee: 'm2', basePoints: 25, notes: 'Warm cycle, extra rinse' },
+          { id: 't9', title: 'Replace AC filter', division: 'Home & Living', subcat: 'HVAC & Utility', mode: 'interval', everyNum: 90, everyUnit: 'days', lastDone: '2026-10-05', assignee: null, basePoints: 25, notes: 'Size 20x25x1 MERV 11' },
+          { id: 't10', title: 'Streaming bundle auto-bill', division: 'Finance & Bills', subcat: 'Subscriptions', mode: 'calendar', dayOfMonth: 25, lastDone: '2026-11-25', assignee: 'm2', basePoints: 15, notes: 'Auto-charged on the 25th every month' },
+          { id: 't11', title: 'Artie & Arcito monthly preventative', division: 'Pets', subcat: 'Health', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-02', assignee: 'm4', basePoints: 25, notes: 'Give with evening dinner' },
+          { id: 't12', title: 'Back up hard drives', division: 'Work & Admin', subcat: 'Tech', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-18', assignee: 'm1', basePoints: 25, notes: 'Sync archive folder to external SSD' },
+          { id: 't13', title: 'Drop off donation box', division: 'Home & Living', subcat: 'Errands', mode: 'one_time', dueDate: '2027-01-05', completed: false, completedAt: null, lastDone: '', assignee: null, basePoints: 40, notes: 'Trunk of the Volvo' }
         ],
         logs: [
-          { id: 'l1', taskId: 't4', taskTitle: 'Filled car’s oil', memberId: 'm1', points: 5, timestamp: now - 5 * day, note: 'Topped off oil level' },
-          { id: 'l2', taskId: 't5', taskTitle: 'Tires filled', memberId: 'm1', points: 5, timestamp: now - 5 * day, note: 'Checked PSI' },
-          { id: 'l3', taskId: 't12', taskTitle: 'Back up hard drives', memberId: 'm1', points: 25, timestamp: now - 9 * day, note: 'Early Bird!' },
-          { id: 'l4', taskId: 't8', taskTitle: 'Wash bed sheets', memberId: 'm2', points: 25, timestamp: now - 17 * day, note: 'Fresh linen day' },
-          { id: 'l5', taskId: 't7', taskTitle: 'Interior vacuum', memberId: 'm3', points: 15, timestamp: now - 3 * day, note: 'Quick tidy' },
-          { id: 'l6', taskId: 't11', taskTitle: 'Artie & Arcito monthly preventative', memberId: 'm4', points: 25, timestamp: now - 25 * day, note: 'Both took it easily' }
+          { id: 'l1', taskId: 't4', taskTitle: 'Filled car’s oil', memberId: 'm1', points: 10, isEarly: false, timestamp: now - 5 * day, note: 'Topped off oil level' },
+          { id: 'l2', taskId: 't5', taskTitle: 'Tires filled', memberId: 'm1', points: 10, isEarly: false, timestamp: now - 5 * day, note: 'Checked PSI' },
+          { id: 'l3', taskId: 't12', taskTitle: 'Back up hard drives', memberId: 'm1', points: 30, isEarly: true, timestamp: now - 9 * day, note: 'Early Bird!' },
+          { id: 'l4', taskId: 't8', taskTitle: 'Wash bed sheets', memberId: 'm2', points: 30, isEarly: true, timestamp: now - 17 * day, note: 'Fresh linen day' },
+          { id: 'l5', taskId: 't7', taskTitle: 'Interior vacuum', memberId: 'm3', points: 20, isEarly: false, timestamp: now - 12 * day, note: 'Quick tidy' },
+          { id: 'l6', taskId: 't11', taskTitle: 'Artie & Arcito monthly preventative', memberId: 'm4', points: 30, isEarly: true, timestamp: now - 25 * day, note: 'Both took it easily' },
+          { id: 'l7', taskId: 't9', taskTitle: 'Replace AC filter', memberId: 'm3', points: 30, isEarly: true, timestamp: now - 39 * day, note: 'Swapped in 2 minutes' },
+          { id: 'l8', taskId: 't6', taskTitle: 'Car wash', memberId: 'm2', points: 15, isEarly: false, timestamp: now - 44 * day, note: 'Foam bath' },
+          { id: 'l9', taskId: 't1', taskTitle: 'Oil change', memberId: 'm1', points: 50, isEarly: false, timestamp: now - 78 * day, note: 'Full synthetic' },
+          { id: 'l10', taskId: 't8', taskTitle: 'Wash bed sheets', memberId: 'm4', points: 25, isEarly: true, timestamp: now - 108 * day, note: 'Helped fold too' }
         ]
       };
     }
@@ -806,6 +899,11 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
+        const v2 = localStorage.getItem('the_last_time_i_v2');
+        if (v2) {
+          const parsed = JSON.parse(v2);
+          return { ...defaultState(), ...parsed, historyGranularity: 'week', historyMetric: 'points', historyMemberId: 'all', selectedBucketIdx: null };
+        }
       } catch (e) {}
       return defaultState();
     }
@@ -846,9 +944,25 @@
     function getTaskStatus(task) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
+      const base = Number(task.basePoints) || (task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25);
+
+      if (task.mode === 'one_time') {
+        if (task.completed) {
+          return { label: 'Completed', cls: 'status-done', color: '#6B8E78', pct: 100, points: base, nextDueText: 'Archived' };
+        }
+        if (!task.dueDate) {
+          return { label: 'One-Time', cls: 'status-log', color: '#D4A056', pct: 50, points: base, nextDueText: 'No due date' };
+        }
+        const due = new Date(task.dueDate + 'T00:00:00');
+        const diffDays = Math.round((due - today) / 86400000);
+        const nextDueText = due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        if (diffDays < 0) return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: base, nextDueText };
+        if (diffDays <= 5) return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText };
+        return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: base, nextDueText };
+      }
 
       if (task.mode === 'log_only') {
-        return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: 5, nextDueText: 'No schedule' };
+        return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: base, nextDueText: 'No schedule' };
       }
 
       const last = task.lastDone ? new Date(task.lastDone + 'T00:00:00') : new Date(today);
@@ -867,12 +981,12 @@
       const nextDueText = nextDue.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
       if (diffDays < 0) {
-        return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: 5, nextDueText };
+        return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText };
       }
       if (diffDays <= 5) {
-        return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: 15, nextDueText };
+        return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText };
       }
-      return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: 25, nextDueText };
+      return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText };
     }
 
     function formatShortDate(dateStr) {
@@ -892,7 +1006,145 @@
     function getMemberEarlyCount(memberId, period) {
       const now = Date.now();
       const cutoff = period === 'week' ? now - 7 * 86400000 : period === 'month' ? now - 30 * 86400000 : 0;
-      return state.logs.filter(l => l.memberId === memberId && l.timestamp >= cutoff && l.points === 25).length;
+      return state.logs.filter(l => l.memberId === memberId && l.timestamp >= cutoff && l.isEarly).length;
+    }
+
+    function buildHistoryBuckets() {
+      const gran = state.historyGranularity;
+      const memberId = state.historyMemberId;
+      const metric = state.historyMetric;
+      const logs = memberId === 'all' ? state.logs : state.logs.filter(l => l.memberId === memberId);
+
+      const now = new Date();
+      const buckets = [];
+
+      if (gran === 'week') {
+        const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+        const weekMs = 7 * 86400000;
+        for (let i = 7; i >= 0; i--) {
+          const start = endOfToday - (i + 1) * weekMs;
+          const end = endOfToday - i * weekMs;
+          const labelDate = new Date(end - 86400000);
+          const label = `W${8 - i}`;
+          const rangeText = `${new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}–${labelDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+          const matching = logs.filter(l => l.timestamp >= start && l.timestamp < end);
+          const value = metric === 'points'
+            ? matching.reduce((s, l) => s + (l.points || 0), 0)
+            : matching.length;
+          buckets.push({ label, rangeText, value, count: matching.length });
+        }
+      } else {
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const start = d.getTime();
+          const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1).getTime();
+          const label = d.toLocaleDateString('en-US', { month: 'short' });
+          const rangeText = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+          const matching = logs.filter(l => l.timestamp >= start && l.timestamp < end);
+          const value = metric === 'points'
+            ? matching.reduce((s, l) => s + (l.points || 0), 0)
+            : matching.length;
+          buckets.push({ label, rangeText, value, count: matching.length });
+        }
+      }
+      return buckets;
+    }
+
+    function renderHistoryChart() {
+      const buckets = buildHistoryBuckets();
+      const maxVal = Math.max(1, ...buckets.map(b => b.value));
+      const total = buckets.reduce((s, b) => s + b.value, 0);
+      const avg = Math.round(total / buckets.length);
+      const current = buckets[buckets.length - 1]?.value || 0;
+      const prev = buckets[buckets.length - 2]?.value || 0;
+      const delta = current - prev;
+      const deltaText = delta === 0 ? 'flat' : `${delta > 0 ? '+' : ''}${delta}`;
+
+      const selectedIdx = (state.selectedBucketIdx !== null && state.selectedBucketIdx < buckets.length)
+        ? state.selectedBucketIdx
+        : buckets.length - 1;
+      const selected = buckets[selectedIdx];
+
+      const barColor = state.historyMemberId === 'all'
+        ? '#6B8E78'
+        : getMember(state.historyMemberId).color;
+
+      const svgBars = buckets.map((b, i) => {
+        const x = 14 + i * 47;
+        const barW = 28;
+        const chartH = 112;
+        const h = Math.max(4, Math.round((b.value / maxVal) * chartH));
+        const y = 16 + (chartH - h);
+        const isSelected = i === selectedIdx;
+        return `
+          <g style="cursor:pointer;" onclick="selectChartBucket(${i})">
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${barColor}" opacity="${isSelected ? '1' : '0.45'}" />
+            <text x="${x + barW / 2}" y="148" text-anchor="middle" font-size="10.5" font-weight="${isSelected ? '700' : '500'}" fill="${isSelected ? '#2D2A26' : '#6E685F'}">${b.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      const memberChips = [
+        `<button class="chip ${state.historyMemberId === 'all' ? 'active' : ''}" style="padding:4px 10px;font-size:0.74rem;" onclick="setHistoryMember('all')">Household</button>`,
+        ...state.members.map(m =>
+          `<button class="chip ${state.historyMemberId === m.id ? 'active' : ''}" style="padding:4px 10px;font-size:0.74rem;" onclick="setHistoryMember('${m.id}')">${m.name}</button>`
+        )
+      ].join('');
+
+      const unitLabel = state.historyMetric === 'points' ? 'pts' : 'tasks';
+
+      return `
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Productivity Over Time</h3>
+            <div style="display:flex;gap:4px;">
+              <div class="mini-toggle">
+                <button class="${state.historyGranularity === 'week' ? 'active' : ''}" onclick="setHistoryGranularity('week')">Weeks</button>
+                <button class="${state.historyGranularity === 'month' ? 'active' : ''}" onclick="setHistoryGranularity('month')">Months</button>
+              </div>
+              <div class="mini-toggle">
+                <button class="${state.historyMetric === 'points' ? 'active' : ''}" onclick="setHistoryMetric('points')">Pts</button>
+                <button class="${state.historyMetric === 'tasks' ? 'active' : ''}" onclick="setHistoryMetric('tasks')">Done</button>
+              </div>
+            </div>
+          </div>
+          <div class="chips-row" style="margin-bottom:4px;padding-bottom:4px;">${memberChips}</div>
+          <div class="chart-stats">
+            <span>Selected (${selected.rangeText}): <strong>${selected.value} ${unitLabel}</strong></span>
+            <span>Avg: <strong>${avg}</strong></span>
+            <span>vs prior: <strong>${deltaText}</strong></span>
+          </div>
+          <svg class="chart-svg" viewBox="0 0 392 162" role="img" aria-label="Productivity over time bar chart">
+            <line x1="8" y1="128" x2="386" y2="128" stroke="#E6DFD5" stroke-width="1" />
+            <line x1="8" y1="72" x2="386" y2="72" stroke="#E6DFD5" stroke-width="1" stroke-dasharray="3 3" />
+            ${svgBars}
+          </svg>
+        </div>
+      `;
+    }
+
+    function setHistoryGranularity(g) {
+      state.historyGranularity = g;
+      state.selectedBucketIdx = null;
+      saveState();
+      render();
+    }
+
+    function setHistoryMetric(m) {
+      state.historyMetric = m;
+      saveState();
+      render();
+    }
+
+    function setHistoryMember(id) {
+      state.historyMemberId = id;
+      saveState();
+      render();
+    }
+
+    function selectChartBucket(idx) {
+      state.selectedBucketIdx = idx;
+      render();
     }
 
     function renderHeader() {
@@ -926,6 +1178,12 @@
       render();
     }
 
+    function toggleArchiveView() {
+      state.showCompletedOneTime = !state.showCompletedOneTime;
+      saveState();
+      render();
+    }
+
     function render() {
       renderHeader();
       const main = document.getElementById('mainContent');
@@ -935,16 +1193,20 @@
     }
 
     function renderTasks(container) {
-      const divisions = ['All', 'General', 'Vehicles', 'Home & Living', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
+      const divisions = ['All', 'General', 'One-Time', 'Vehicles', 'Home & Living', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
       const chipsHtml = divisions.map(d =>
         `<button class="chip ${state.activeDivision === d ? 'active' : ''}" onclick="setDivision('${d}')">${d}</button>`
       ).join('');
 
-      const filtered = state.activeDivision === 'All'
-        ? state.tasks
-        : state.activeDivision === 'General'
-          ? state.tasks.filter(t => !t.assignee)
-          : state.tasks.filter(t => t.division === state.activeDivision);
+      const completedCount = state.tasks.filter(t => t.mode === 'one_time' && t.completed).length;
+
+      const filtered = state.tasks.filter(t => {
+        if (t.mode === 'one_time' && t.completed && !state.showCompletedOneTime) return false;
+        if (state.activeDivision === 'All') return true;
+        if (state.activeDivision === 'General') return !t.assignee;
+        if (state.activeDivision === 'One-Time') return t.mode === 'one_time';
+        return t.division === state.activeDivision;
+      });
 
       const groups = {};
       filtered.forEach(t => {
@@ -959,36 +1221,53 @@
         groups[key].forEach(t => {
           const st = getTaskStatus(t);
           const assignee = getMember(t.assignee);
-          const modeLabel = t.mode === 'calendar' ? `Day ${t.dayOfMonth}` : t.mode === 'interval' ? `Every ${t.everyNum} ${t.everyUnit}` : 'Log Only';
+          const modeLabel = t.mode === 'calendar'
+            ? `Day ${t.dayOfMonth}`
+            : t.mode === 'interval'
+              ? `Every ${t.everyNum} ${t.everyUnit}`
+              : t.mode === 'one_time'
+                ? 'One-Time'
+                : 'Log Only';
+          const dateLabel = t.mode === 'one_time'
+            ? (t.completed ? `Done ${formatShortDate(t.completedAt)}` : `Due: ${formatShortDate(t.dueDate)}`)
+            : `Last: ${formatShortDate(t.lastDone)}`;
+
           listHtml += `
-            <div class="task-card" onclick="openTaskDrawer('${t.id}')">
+            <div class="task-card ${t.completed ? 'done-card' : ''}" onclick="openTaskDrawer('${t.id}')">
               <div class="task-top">
                 <div>
                   <div class="task-title">${t.title}</div>
                   <div class="task-meta">
                     <span class="mode-pill mode-${t.mode}">${modeLabel}</span>
-                    <span>Last: ${formatShortDate(t.lastDone)}</span>
+                    <span>${dateLabel}</span>
                     <span class="owner-pill ${assignee.isGeneral ? 'general' : ''}">${assignee.isGeneral ? 'General · Up for grabs' : assignee.name}</span>
                   </div>
                 </div>
                 <span class="status-pill ${st.cls}">${st.label}</span>
               </div>
-              ${t.mode !== 'log_only' ? `
+              ${t.mode !== 'log_only' && !t.completed ? `
                 <div class="health-bar-bg">
                   <div class="health-bar-fill" style="width:${st.pct}%;background:${st.color};"></div>
                 </div>
               ` : ''}
               ${t.notes ? `<div class="task-note-preview">📝 ${t.notes}</div>` : ''}
               <div class="task-actions" onclick="event.stopPropagation()">
-                <button class="btn btn-primary" onclick="logTaskDone('${t.id}')">Log Done (+${st.points})</button>
-                ${state.leadMode ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
+                ${t.completed
+                  ? `<button class="btn btn-secondary" style="flex:1;" onclick="reopenOneTimeTask('${t.id}')">Reopen Task</button>`
+                  : `<button class="btn btn-primary" onclick="logTaskDone('${t.id}')">Log Done (+${st.points})</button>`
+                }
+                ${state.leadMode && !t.completed ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
               </div>
             </div>
           `;
         });
       });
 
-      container.innerHTML = `<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks here yet. Tap + to add one!</p>'}`;
+      const archiveBtn = completedCount > 0
+        ? `<button class="btn archive-toggle" onclick="toggleArchiveView()">${state.showCompletedOneTime ? 'Hide' : 'Show'} Completed One-Time Tasks (${completedCount})</button>`
+        : '';
+
+      container.innerHTML = `<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks here yet. Tap + to add one!</p>'}${archiveBtn}`;
     }
 
     function renderLeaderboard(container) {
@@ -1042,6 +1321,7 @@
           <button class="period-tab ${p === 'month' ? 'active' : ''}" onclick="setPeriod('month')">This Month</button>
           <button class="period-tab ${p === 'all' ? 'active' : ''}" onclick="setPeriod('all')">All-Time</button>
         </div>
+        ${renderHistoryChart()}
         <div class="goal-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="goal-label">Family Goal / Reward</div>
@@ -1098,7 +1378,12 @@
       const st = getTaskStatus(task);
       const active = state.members.find(m => m.id === state.activeMemberId) || state.members[0];
       const todayIso = new Date().toISOString().split('T')[0];
+
       task.lastDone = todayIso;
+      if (task.mode === 'one_time') {
+        task.completed = true;
+        task.completedAt = todayIso;
+      }
       if (customNote.trim()) task.notes = customNote.trim();
 
       state.logs.push({
@@ -1107,6 +1392,7 @@
         taskTitle: task.title,
         memberId: active.id,
         points: st.points,
+        isEarly: st.cls === 'status-fresh',
         timestamp: Date.now(),
         note: customNote.trim()
       });
@@ -1114,6 +1400,16 @@
       saveState();
       render();
       showToast(`Nice! +${st.points} pts credited to ${active.name}`);
+    }
+
+    function reopenOneTimeTask(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = false;
+      task.completedAt = null;
+      saveState();
+      render();
+      showToast('One-time task reopened');
     }
 
     function sendGentleNudge(taskId) {
@@ -1127,6 +1423,7 @@
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       const st = getTaskStatus(task);
+      const defaultBase = task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25;
 
       document.getElementById('taskDrawerBody').innerHTML = `
         <h2>${task.title}</h2>
@@ -1144,13 +1441,23 @@
             <select id="editAssignee">${buildAssigneeOptions(task.assignee)}</select>
           </div>
           <div class="field">
+            <label>Base Points</label>
+            <input id="editPoints" type="number" min="1" max="500" value="${task.basePoints || defaultBase}" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
             <label>Last Done</label>
             <input id="editLastDone" type="date" value="${task.lastDone || ''}" />
           </div>
+          <div class="field">
+            <label>Due Date (One-Time)</label>
+            <input id="editDueDate" type="date" value="${task.dueDate || ''}" ${task.mode !== 'one_time' ? 'disabled' : ''} />
+          </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn btn-primary" onclick="saveTaskEdits('${task.id}')">Save Notes</button>
-          <button class="btn btn-secondary" onclick="logFromDrawer('${task.id}')">Log Done</button>
+          <button class="btn btn-primary" onclick="saveTaskEdits('${task.id}')">Save Changes</button>
+          ${!task.completed ? `<button class="btn btn-secondary" onclick="logFromDrawer('${task.id}')">Log Done (+${st.points})</button>` : ''}
         </div>
         <button class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="deleteTask('${task.id}')">Delete Task</button>
       `;
@@ -1162,7 +1469,10 @@
       task.notes = document.getElementById('editNote').value.trim();
       const rawAssignee = document.getElementById('editAssignee').value;
       task.assignee = rawAssignee || null;
+      task.basePoints = Math.max(1, Number(document.getElementById('editPoints').value) || 10);
       task.lastDone = document.getElementById('editLastDone').value;
+      const dueEl = document.getElementById('editDueDate');
+      if (dueEl && !dueEl.disabled) task.dueDate = dueEl.value;
       saveState();
       document.getElementById('taskOverlay').classList.remove('open');
       render();
@@ -1186,7 +1496,10 @@
 
     function openAddTaskModal() {
       document.getElementById('newLastDone').value = new Date().toISOString().split('T')[0];
+      document.getElementById('newDueDate').value = '';
+      document.getElementById('newPoints').value = '';
       document.getElementById('newAssignee').innerHTML = buildAssigneeOptions(null);
+      toggleNewModeFields();
       document.getElementById('addOverlay').classList.add('open');
     }
 
@@ -1194,6 +1507,7 @@
       const mode = document.getElementById('newMode').value;
       document.getElementById('newIntervalFields').style.display = mode === 'interval' ? 'grid' : 'none';
       document.getElementById('newCalendarFields').style.display = mode === 'calendar' ? 'block' : 'none';
+      document.getElementById('newOneTimeFields').style.display = mode === 'one_time' ? 'block' : 'none';
     }
 
     function saveNewTask() {
@@ -1201,6 +1515,9 @@
       if (!title) return showToast('Enter a task name');
       const mode = document.getElementById('newMode').value;
       const rawAssignee = document.getElementById('newAssignee').value;
+      const rawPoints = Number(document.getElementById('newPoints').value);
+      const fallbackPts = mode === 'one_time' || mode === 'log_only' ? 10 : 25;
+
       state.tasks.unshift({
         id: 't' + Date.now(),
         title,
@@ -1210,7 +1527,11 @@
         everyNum: Number(document.getElementById('newEveryNum').value) || 30,
         everyUnit: document.getElementById('newEveryUnit').value,
         dayOfMonth: Number(document.getElementById('newDayOfMonth').value) || 1,
+        dueDate: document.getElementById('newDueDate').value || '',
+        completed: false,
+        completedAt: null,
         assignee: rawAssignee || null,
+        basePoints: rawPoints > 0 ? rawPoints : fallbackPts,
         lastDone: document.getElementById('newLastDone').value,
         notes: document.getElementById('newNotes').value.trim()
       });
