@@ -79,6 +79,19 @@
       margin: 0;
     }
 
+    .sync-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .sync-tag.live { background: var(--sage-soft); color: var(--sage); }
+
     .header-right {
       display: flex;
       align-items: center;
@@ -110,18 +123,11 @@
       color: #fff;
       font-size: 0.7rem;
       font-weight: 700;
-      background-size: cover;
-      background-position: center;
       flex-shrink: 0;
       overflow: hidden;
     }
 
-    .avatar-dot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .switch {
       width: 38px;
@@ -158,11 +164,7 @@
       border-radius: 999px;
     }
 
-    .main {
-      flex: 1;
-      padding: 14px 16px 96px;
-      overflow-y: auto;
-    }
+    .main { flex: 1; padding: 14px 16px 96px; overflow-y: auto; }
 
     .welcome-card {
       background: var(--surface);
@@ -182,18 +184,47 @@
       margin-bottom: 6px;
     }
 
-    .welcome-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.55rem;
-      line-height: 1.2;
-      margin: 0 0 8px;
+    .welcome-title { font-family: 'Fraunces', serif; font-size: 1.55rem; line-height: 1.2; margin: 0 0 8px; }
+    .welcome-sub { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 18px; line-height: 1.45; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
     }
 
-    .welcome-sub {
-      font-size: 0.9rem;
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text-muted);
-      margin: 0 0 18px;
-      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .mode-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+
+    .claim-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .claim-card:active {
+      border-color: var(--sage);
+      background: var(--sage-soft);
     }
 
     .empty-state {
@@ -205,35 +236,11 @@
       margin-top: 18px;
     }
 
-    .empty-state h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.2rem;
-      margin: 0 0 6px;
-    }
+    .empty-state h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; margin: 0 0 6px; }
+    .empty-state p { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 16px; line-height: 1.45; }
 
-    .empty-state p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin: 0 0 16px;
-      line-height: 1.45;
-    }
-
-    .sort-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .sort-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
+    .sort-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .sort-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
     .sort-select {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -246,14 +253,7 @@
       cursor: pointer;
     }
 
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 6px;
-      scrollbar-width: none;
-    }
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; scrollbar-width: none; }
     .chips-row::-webkit-scrollbar { display: none; }
 
     .chip {
@@ -266,14 +266,9 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
-    .chip.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
 
     .subcat-title {
       font-size: 0.74rem;
@@ -292,72 +287,23 @@
       margin-bottom: 10px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.12s;
     }
 
-    .task-card:active { transform: scale(0.99); }
     .task-card.done-card { opacity: 0.72; background: var(--surface-soft); }
+    .task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .task-title { font-size: 0.98rem; font-weight: 700; margin: 0 0 3px; color: var(--text); }
+    .task-meta { font-size: 0.76rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    .task-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .task-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin: 0 0 3px;
-      color: var(--text);
-    }
-
-    .task-meta {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .mode-pill {
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
+    .mode-pill { font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; }
     .mode-calendar { background: var(--slate-soft); color: var(--slate); }
     .mode-interval { background: var(--sage-soft); color: var(--sage); }
     .mode-log_only { background: var(--surface-soft); color: var(--text-muted); }
     .mode-one_time { background: var(--amber-soft); color: #9C6921; }
 
-    .owner-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-    }
+    .owner-pill { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted); }
+    .owner-pill.general { background: #EFECE6; color: #5C564E; border: 1px dashed #C7BFB3; }
 
-    .owner-pill.general {
-      background: #EFECE6;
-      color: #5C564E;
-      border: 1px dashed #C7BFB3;
-    }
-
-    .status-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
+    .status-pill { font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
     .status-fresh { background: var(--sage-soft); color: var(--sage); }
     .status-soon { background: var(--amber-soft); color: #A67328; }
     .status-overdue { background: var(--terra-soft); color: var(--terra); }
@@ -376,25 +322,9 @@
       overflow: hidden;
     }
 
-    .health-bar-bg {
-      height: 6px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .health-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s;
-    }
-
-    .task-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .health-bar-bg { height: 6px; background: var(--surface-soft); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+    .health-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+    .task-actions { display: flex; gap: 8px; margin-top: 10px; }
 
     .btn {
       border: none;
@@ -408,10 +338,8 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: opacity 0.15s;
     }
 
-    .btn:active { opacity: 0.8; }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--sage); color: #fff; flex: 1; }
     .btn-logged { background: var(--sage-soft); color: var(--sage); flex: 1; border: 1px solid #C8D9CE; }
@@ -419,39 +347,11 @@
     .btn-nudge { background: var(--amber-soft); color: #9C6921; }
     .btn-danger { background: var(--terra-soft); color: var(--terra); }
 
-    .archive-toggle {
-      width: 100%;
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      color: var(--text-muted);
-    }
+    .archive-toggle { width: 100%; margin-top: 14px; background: var(--surface); border: 1px dashed var(--border); color: var(--text-muted); }
 
-    .period-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .period-tab {
-      border: none;
-      background: transparent;
-      padding: 8px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .period-tab.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    }
+    .period-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-soft); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+    .period-tab { border: none; background: transparent; padding: 8px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .period-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
 
     .goal-card, .chart-card, .profile-card {
       background: var(--surface);
@@ -462,369 +362,95 @@
       box-shadow: var(--shadow);
     }
 
-    .goal-card {
-      background: linear-gradient(135deg, #EAF1EC 0%, #FAF1E2 100%);
-      box-shadow: none;
-    }
+    .goal-card { background: linear-gradient(135deg, #EAF1EC 0%, #FAF1E2 100%); box-shadow: none; }
+    .goal-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sage); margin-bottom: 4px; }
+    .goal-text { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 600; margin: 0; }
 
-    .goal-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sage);
-      margin-bottom: 4px;
-    }
-
-    .goal-text {
-      font-family: 'Fraunces', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .chart-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .mini-toggle {
-      display: inline-flex;
-      background: var(--surface-soft);
-      padding: 2px;
-      border-radius: 8px;
-      gap: 2px;
-    }
-
-    .mini-toggle button {
-      border: none;
-      background: transparent;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .mini-toggle button.active {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .chart-stats {
-      display: flex;
-      gap: 12px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
+    .chart-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .chart-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; margin: 0; }
+    .mini-toggle { display: inline-flex; background: var(--surface-soft); padding: 2px; border-radius: 8px; gap: 2px; }
+    .mini-toggle button { border: none; background: transparent; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .mini-toggle button.active { background: var(--surface); color: var(--text); }
+    .chart-stats { display: flex; gap: 12px; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px; flex-wrap: wrap; }
     .chart-stats strong { color: var(--text); }
+    .chart-svg { width: 100%; height: 168px; display: block; overflow: visible; }
 
-    .chart-svg {
-      width: 100%;
-      height: 168px;
-      display: block;
-      overflow: visible;
-    }
-
-    .podium {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 10px;
-      margin: 18px 0 20px;
-      padding: 0 6px;
-    }
-
-    .podium-spot {
-      flex: 1;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
+    .podium { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin: 18px 0 20px; padding: 0 6px; }
+    .podium-spot { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .podium-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-      border: 3px solid var(--surface);
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      width: 44px; height: 44px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
+      border: 3px solid var(--surface); box-shadow: var(--shadow); overflow: hidden;
     }
-
-    .podium-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .podium-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .podium-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 2px; }
     .podium-pts { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-
-    .podium-block {
-      width: 100%;
-      border-radius: 12px 12px 4px 4px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
+    .podium-block { width: 100%; border-radius: 12px 12px 4px 4px; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; font-weight: 700; font-size: 0.9rem; color: var(--text); }
     .rank-1 .podium-block { height: 78px; background: var(--amber-soft); border: 1px solid #E5C896; }
     .rank-2 .podium-block { height: 58px; background: var(--surface-soft); border: 1px solid var(--border); }
     .rank-3 .podium-block { height: 44px; background: var(--terra-soft); border: 1px solid #E6BFB3; }
 
-    .rank-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .rank-row { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
     .rank-num { font-weight: 700; color: var(--text-muted); width: 22px; text-align: center; }
     .rank-info { flex: 1; }
     .rank-name { font-weight: 700; font-size: 0.92rem; }
     .rank-sub { font-size: 0.75rem; color: var(--text-muted); }
 
-    .activity-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 9px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
+    .activity-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 9px; display: flex; gap: 10px; align-items: flex-start; }
     .activity-body { flex: 1; }
     .activity-title { font-size: 0.88rem; margin: 0 0 2px; line-height: 1.35; }
     .activity-time { font-size: 0.74rem; color: var(--text-muted); }
-    .activity-note {
-      font-size: 0.78rem;
-      background: var(--surface-soft);
-      padding: 6px 8px;
-      border-radius: 8px;
-      margin-top: 6px;
-      color: var(--text);
-    }
+    .activity-note { font-size: 0.78rem; background: var(--surface-soft); padding: 6px 8px; border-radius: 8px; margin-top: 6px; color: var(--text); }
 
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-    }
-
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
     .setting-row:first-of-type { border-top: none; padding-top: 4px; }
-
     .setting-title { font-size: 0.9rem; font-weight: 700; margin: 0 0 2px; }
     .setting-desc { font-size: 0.76rem; color: var(--text-muted); margin: 0; }
 
-    .lead-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: var(--amber-soft);
-      color: #9C6921;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-left: 6px;
-    }
-
-    .lock-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-top: 8px;
-    }
-
-    .avatar-upload-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .lead-badge { font-size: 0.68rem; font-weight: 700; background: var(--amber-soft); color: #9C6921; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+    .avatar-upload-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .code-box { font-family: monospace; font-size: 1rem; font-weight: 700; letter-spacing: 0.14em; background: var(--surface-soft); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
 
     .fab {
       position: fixed;
       bottom: 78px;
       right: max(18px, calc(50% - 202px));
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--text);
-      color: #fff;
-      border: none;
-      font-size: 1.6rem;
-      box-shadow: 0 6px 18px rgba(45, 42, 38, 0.25);
-      cursor: pointer;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%; background: var(--text); color: #fff;
+      border: none; font-size: 1.6rem; box-shadow: 0 6px 18px rgba(45, 42, 38, 0.25);
+      cursor: pointer; z-index: 30; display: flex; align-items: center; justify-content: center;
     }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-      z-index: 25;
+      position: fixed; bottom: 0; width: 100%; max-width: 440px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 25;
     }
 
-    .nav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px 2px;
-    }
-
+    .nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.69rem; font-weight: 700; color: var(--text-muted); cursor: pointer; padding: 4px 2px; }
     .nav-btn.active { color: var(--sage); }
     .nav-icon { font-size: 1.12rem; }
 
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 42, 38, 0.42);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-
+    .overlay { position: fixed; inset: 0; background: rgba(45, 42, 38, 0.42); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
     .overlay.open { display: flex; }
 
-    .drawer {
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      background: var(--bg);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 18px 28px;
-      overflow-y: auto;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.12);
-    }
-
-    .drawer-handle {
-      width: 40px;
-      height: 4px;
-      background: var(--border);
-      border-radius: 999px;
-      margin: 0 auto 14px;
-    }
-
-    .drawer h2 {
-      font-family: 'Fraunces', serif;
-      margin: 0 0 12px;
-      font-size: 1.25rem;
-    }
+    .drawer { width: 100%; max-width: 440px; max-height: 88vh; background: var(--bg); border-radius: 22px 22px 0 0; padding: 18px 18px 28px; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.12); }
+    .drawer-handle { width: 40px; height: 4px; background: var(--border); border-radius: 999px; margin: 0 auto 14px; }
+    .drawer h2 { font-family: 'Fraunces', serif; margin: 0 0 12px; font-size: 1.25rem; }
 
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-family: inherit; font-size: 0.9rem; color: var(--text); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--text);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      z-index: 100;
-      transition: transform 0.25s ease;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-      max-width: 90%;
-      text-align: center;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      background: var(--text); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; z-index: 100; transition: transform 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); max-width: 90%; text-align: center;
     }
-
     .toast.show { transform: translateX(-50%) translateY(0); }
-
-    .reset-link {
-      display: block;
-      margin: 22px auto 0;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    .reset-link { display: block; margin: 22px auto 0; background: transparent; border: none; color: var(--text-muted); font-size: 0.76rem; text-decoration: underline; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -834,7 +460,7 @@
 
     <header class="header">
       <div class="header-top">
-        <h1 class="brand">The Last Time I...</h1>
+        <h1 class="brand">The Last Time I...<span id="syncTag" class="sync-tag">Local</span></h1>
         <div id="headerRight" class="header-right">
           <div id="activePoints" class="points-badge">0 pts</div>
           <button class="member-pill" onclick="openMemberSwitcher()">
@@ -847,60 +473,34 @@
     </header>
 
     <main id="mainContent" class="main"></main>
-
     <button id="fab" class="fab" onclick="openAddTaskModal()" title="Add Task">+</button>
 
     <nav id="bottomNav" class="bottom-nav">
-      <button class="nav-btn active" data-tab="tasks" onclick="switchTab('tasks')">
-        <span class="nav-icon">✓</span>
-        <span>Tasks</span>
-      </button>
-      <button id="navLeaderboard" class="nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">
-        <span class="nav-icon">🏆</span>
-        <span>Board</span>
-      </button>
-      <button class="nav-btn" data-tab="activity" onclick="switchTab('activity')">
-        <span class="nav-icon">🕒</span>
-        <span>Activity</span>
-      </button>
-      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
-        <span class="nav-icon">👤</span>
-        <span>Profile</span>
-      </button>
+      <button class="nav-btn active" data-tab="tasks" onclick="switchTab('tasks')"><span class="nav-icon">✓</span><span>Tasks</span></button>
+      <button id="navLeaderboard" class="nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')"><span class="nav-icon">🏆</span><span>Board</span></button>
+      <button class="nav-btn" data-tab="activity" onclick="switchTab('activity')"><span class="nav-icon">🕒</span><span>Activity</span></button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span>Profile</span></button>
     </nav>
   </div>
 
   <div id="taskOverlay" class="overlay" onclick="closeOverlayOnBg(event, 'taskOverlay')">
-    <div class="drawer">
-      <div class="drawer-handle"></div>
-      <div id="taskDrawerBody"></div>
-    </div>
+    <div class="drawer"><div class="drawer-handle"></div><div id="taskDrawerBody"></div></div>
   </div>
 
   <div id="addOverlay" class="overlay" onclick="closeOverlayOnBg(event, 'addOverlay')">
     <div class="drawer">
       <div class="drawer-handle"></div>
       <h2>Add a Task</h2>
-      <div class="field">
-        <label>Task Name</label>
-        <input id="newTitle" type="text" placeholder="e.g., Replace AC filter or Oil change" />
-      </div>
+      <div class="field"><label>Task Name</label><input id="newTitle" type="text" placeholder="e.g., Replace AC filter or Oil change" /></div>
       <div class="field-row">
         <div class="field">
           <label>Division</label>
           <select id="newDivision">
-            <option>Home & Living</option>
-            <option>Vehicles</option>
-            <option>Finance & Bills</option>
-            <option>Pets</option>
-            <option>Work & Admin</option>
-            <option>Health & Personal</option>
+            <option>Home & Living</option><option>Vehicles</option><option>Finance & Bills</option>
+            <option>Pets</option><option>Work & Admin</option><option>Health & Personal</option>
           </select>
         </div>
-        <div class="field">
-          <label>Sub-category</label>
-          <input id="newSubcat" type="text" placeholder="e.g., Kitchen, Car" />
-        </div>
+        <div class="field"><label>Sub-category</label><input id="newSubcat" type="text" placeholder="e.g., Kitchen, Car" /></div>
       </div>
       <div class="field">
         <label>Tracking Mode</label>
@@ -912,46 +512,20 @@
         </select>
       </div>
       <div id="newIntervalFields" class="field-row">
-        <div class="field">
-          <label>Every</label>
-          <input id="newEveryNum" type="number" min="1" value="30" />
-        </div>
+        <div class="field"><label>Every</label><input id="newEveryNum" type="number" min="1" value="30" /></div>
         <div class="field">
           <label>Unit</label>
-          <select id="newEveryUnit">
-            <option value="days">Days</option>
-            <option value="weeks">Weeks</option>
-            <option value="months">Months</option>
-            <option value="years">Years</option>
-          </select>
+          <select id="newEveryUnit"><option value="days">Days</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select>
         </div>
       </div>
-      <div id="newCalendarFields" class="field" style="display:none;">
-        <label>Day of Month (1–31)</label>
-        <input id="newDayOfMonth" type="number" min="1" max="31" value="25" />
-      </div>
-      <div class="field">
-        <label id="newDueLabel">Intended "Do By" Date (Optional)</label>
-        <input id="newDueDate" type="date" />
-      </div>
+      <div id="newCalendarFields" class="field" style="display:none;"><label>Day of Month (1–31)</label><input id="newDayOfMonth" type="number" min="1" max="31" value="25" /></div>
+      <div class="field"><label id="newDueLabel">Intended "Do By" Date (Optional)</label><input id="newDueDate" type="date" /></div>
       <div class="field-row">
-        <div class="field">
-          <label>Assign To</label>
-          <select id="newAssignee"></select>
-        </div>
-        <div class="field" id="newPointsField">
-          <label>Base Points</label>
-          <input id="newPoints" type="number" min="1" max="500" placeholder="Auto (25 / 10)" />
-        </div>
+        <div class="field"><label>Assign To</label><select id="newAssignee"></select></div>
+        <div class="field" id="newPointsField"><label>Base Points</label><input id="newPoints" type="number" min="1" max="500" placeholder="Auto (25 / 10)" /></div>
       </div>
-      <div id="newLastDoneField" class="field">
-        <label>Last Done Date</label>
-        <input id="newLastDone" type="date" />
-      </div>
-      <div class="field">
-        <label>Notes / Milestone</label>
-        <textarea id="newNotes" rows="2" placeholder="Optional details or reminders"></textarea>
-      </div>
+      <div id="newLastDoneField" class="field"><label>Last Done Date</label><input id="newLastDone" type="date" /></div>
+      <div class="field"><label>Notes / Milestone</label><textarea id="newNotes" rows="2" placeholder="Optional details or reminders"></textarea></div>
       <button class="btn btn-primary" style="width:100%;" onclick="saveNewTask()">Save Task</button>
     </div>
   </div>
@@ -972,16 +546,59 @@
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'the_last_time_i_v8';
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+    // Replace with your Firebase Web App config (leave apiKey blank to run local-only)
+    const FIREBASE_CONFIG = {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      messagingSenderId: '',
+      appId: ''
+    };
+
+    const STORAGE_KEY = 'the_last_time_i_v10';
     const PALETTE = ['#6B8E78', '#C97A63', '#6B8299', '#D4A056', '#8E7899', '#5F8F8B'];
 
-    function todayIsoStr() {
-      return new Date().toISOString().split('T')[0];
+    let db = null;
+    let unsubscribeDoc = null;
+    let isRemoteApplying = false;
+    let leadUnlocked = false;
+    let onboardingMode = 'create';
+    let invitePreviewRoom = null;
+    let inviteLoading = false;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteCodeFromUrl = (urlParams.get('join') || '').trim().toUpperCase();
+    if (inviteCodeFromUrl) onboardingMode = 'join';
+
+    const cloudEnabled = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    if (cloudEnabled) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(app);
+    }
+
+    function todayIsoStr() { return new Date().toISOString().split('T')[0]; }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    async function hashPin(pin) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     function defaultState() {
       return {
+        roomCode: '',
+        leadPinHash: '',
         activeTab: 'tasks',
         activeDivision: 'All',
         sortMode: 'urgency',
@@ -998,13 +615,14 @@
         familyGoal: '',
         members: [],
         tasks: [],
-        logs: []
+        logs: [],
+        updatedAt: 0
       };
     }
 
-    let state = loadState();
+    let state = loadLocalState();
 
-    function loadState() {
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return { ...defaultState(), ...JSON.parse(raw) };
@@ -1012,20 +630,88 @@
       return defaultState();
     }
 
-    function saveState() {
+    function saveState(syncCloud = true) {
+      state.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast('Storage full — try a smaller profile photo.');
+        showToast('Local storage full — try a smaller profile photo.');
+      }
+      if (syncCloud && cloudEnabled && state.roomCode && !isRemoteApplying) {
+        setDoc(doc(db, 'households', state.roomCode), state, { merge: true }).catch(() => {
+          showToast('Offline — saved locally, will retry.');
+        });
       }
     }
 
-    function needsOnboarding() {
-      return state.members.length === 0 || !state.activeMemberId;
+    function subscribeToRoom(code) {
+      if (unsubscribeDoc) unsubscribeDoc();
+      updateSyncBadge();
+      if (!cloudEnabled || !code) return;
+      unsubscribeDoc = onSnapshot(doc(db, 'households', code), snap => {
+        if (!snap.exists()) return;
+        const remote = snap.data();
+        if (!remote.updatedAt || remote.updatedAt <= state.updatedAt) return;
+        isRemoteApplying = true;
+        const localMemberId = state.activeMemberId;
+        state = { ...defaultState(), ...remote, activeMemberId: localMemberId || remote.activeMemberId };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        isRemoteApplying = false;
+        render();
+      });
     }
 
-    function isCurrentMemberLead() {
-      return state.activeMemberId && state.activeMemberId === state.leadMemberId;
+    function updateSyncBadge() {
+      const tag = document.getElementById('syncTag');
+      if (!tag) return;
+      if (cloudEnabled && state.roomCode) {
+        tag.textContent = `Live · ${state.roomCode}`;
+        tag.className = 'sync-tag live';
+      } else {
+        tag.textContent = 'Local';
+        tag.className = 'sync-tag';
+      }
+    }
+
+    function getInviteUrl() {
+      const base = window.location.origin + window.location.pathname;
+      return state.roomCode ? `${base}?join=${encodeURIComponent(state.roomCode)}` : base;
+    }
+
+    async function loadInvitePreview(code) {
+      if (!cloudEnabled || !code) return;
+      inviteLoading = true;
+      render();
+      try {
+        const snap = await getDoc(doc(db, 'households', code));
+        if (snap.exists()) {
+          invitePreviewRoom = { ...defaultState(), ...snap.data(), roomCode: code };
+        } else {
+          invitePreviewRoom = null;
+          showToast(`Household code "${code}" not found`);
+        }
+      } catch (e) {
+        showToast('Could not load household preview');
+      }
+      inviteLoading = false;
+      render();
+    }
+
+    function needsOnboarding() { return state.members.length === 0 || !state.activeMemberId; }
+    function isCurrentMemberLead() { return Boolean(state.activeMemberId && state.activeMemberId === state.leadMemberId); }
+
+    async function requireLeadPin(actionLabel = 'continue') {
+      if (!state.leadPinHash || leadUnlocked) return true;
+      const entered = prompt(`Enter the 4-digit Household Lead PIN to ${actionLabel}:`);
+      if (!entered) return false;
+      const hash = await hashPin(entered.trim());
+      if (hash !== state.leadPinHash) {
+        showToast('Incorrect Lead PIN');
+        return false;
+      }
+      leadUnlocked = true;
+      showToast('Lead PIN unlocked for this session');
+      return true;
     }
 
     function getMember(id) {
@@ -1034,18 +720,13 @@
     }
 
     function renderAvatarContent(member) {
-      if (member.avatar) {
-        return `<img src="${member.avatar}" alt="${member.name}" />`;
-      }
-      return member.name.charAt(0).toUpperCase();
+      return member.avatar ? `<img src="${member.avatar}" alt="${member.name}" />` : member.name.charAt(0).toUpperCase();
     }
 
     function buildAssigneeOptions(selectedId) {
       const generalSelected = !selectedId ? 'selected' : '';
-      const memberOpts = state.members.map(m =>
-        `<option value="${m.id}" ${m.id === selectedId ? 'selected' : ''}>${m.name}</option>`
-      ).join('');
-      return `<option value="" ${generalSelected}>General (Up for grabs)</option>${memberOpts}`;
+      const opts = state.members.map(m => `<option value="${m.id}" ${m.id === selectedId ? 'selected' : ''}>${m.name}</option>`).join('');
+      return `<option value="" ${generalSelected}>General (Up for grabs)</option>${opts}`;
     }
 
     function showToast(msg) {
@@ -1064,9 +745,7 @@
       return num;
     }
 
-    function isLoggedToday(task) {
-      return task.lastDone === todayIsoStr();
-    }
+    function isLoggedToday(task) { return task.lastDone === todayIsoStr(); }
 
     function getTaskStatus(task) {
       const today = new Date();
@@ -1077,7 +756,6 @@
         return { label: 'Completed', cls: 'status-done', color: '#6B8E78', pct: 100, points: base, nextDueText: 'Archived', diffDays: 999999 };
       }
 
-      // If the user explicitly set a "Do By" date, prioritize it for urgency & display
       if (task.dueDate) {
         const due = new Date(task.dueDate + 'T00:00:00');
         const diffDays = Math.round((due - today) / 86400000);
@@ -1088,17 +766,11 @@
         return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText, diffDays };
       }
 
-      if (task.mode === 'one_time') {
-        return { label: 'One-Time', cls: 'status-log', color: '#D4A056', pct: 50, points: base, nextDueText: 'No do-by date', diffDays: 9999 };
-      }
-
-      if (task.mode === 'log_only') {
-        return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: base, nextDueText: 'No do-by date', diffDays: 10000 };
-      }
+      if (task.mode === 'one_time') return { label: 'One-Time', cls: 'status-log', color: '#D4A056', pct: 50, points: base, nextDueText: 'No do-by date', diffDays: 9999 };
+      if (task.mode === 'log_only') return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: base, nextDueText: 'No do-by date', diffDays: 10000 };
 
       const last = task.lastDone ? new Date(task.lastDone + 'T00:00:00') : new Date(today);
       let nextDue;
-
       if (task.mode === 'calendar') {
         const dom = Number(task.dayOfMonth) || 1;
         nextDue = new Date(today.getFullYear(), today.getMonth(), dom);
@@ -1110,28 +782,20 @@
 
       const diffDays = Math.round((nextDue - today) / 86400000);
       const nextDueText = nextDue.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-      if (diffDays < 0) {
-        return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText, diffDays };
-      }
-      if (diffDays <= 5) {
-        return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText, diffDays };
-      }
+      if (diffDays < 0) return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText, diffDays };
+      if (diffDays <= 5) return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText, diffDays };
       return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText, diffDays };
     }
 
     function formatShortDate(dateStr) {
       if (!dateStr) return 'Never';
-      const d = new Date(dateStr + 'T00:00:00');
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
     function getMemberPoints(memberId, period) {
       const now = Date.now();
       const cutoff = period === 'week' ? now - 7 * 86400000 : period === 'month' ? now - 30 * 86400000 : 0;
-      return state.logs
-        .filter(l => l.memberId === memberId && l.timestamp >= cutoff)
-        .reduce((sum, l) => sum + (l.points || 0), 0);
+      return state.logs.filter(l => l.memberId === memberId && l.timestamp >= cutoff).reduce((s, l) => s + (l.points || 0), 0);
     }
 
     function getMemberEarlyCount(memberId, period) {
@@ -1140,59 +804,11 @@
       return state.logs.filter(l => l.memberId === memberId && l.timestamp >= cutoff && l.isEarly).length;
     }
 
-    function triggerAvatarUpload() {
-      document.getElementById('avatarFileInput').click();
-    }
-
-    function handleAvatarSelected(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const size = 160;
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-          const active = state.members.find(m => m.id === state.activeMemberId);
-          if (active) {
-            active.avatar = dataUrl;
-            saveState();
-            render();
-            showToast('Profile picture updated!');
-          }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function removeAvatar() {
-      const active = state.members.find(m => m.id === state.activeMemberId);
-      if (!active) return;
-      active.avatar = null;
-      saveState();
-      render();
-      showToast('Profile picture removed');
-    }
-
     function buildHistoryBuckets() {
       const gran = state.historyGranularity;
-      const memberId = state.historyMemberId;
-      const metric = state.historyMetric;
-      const logs = memberId === 'all' ? state.logs : state.logs.filter(l => l.memberId === memberId);
-
+      const logs = state.historyMemberId === 'all' ? state.logs : state.logs.filter(l => l.memberId === state.historyMemberId);
       const now = new Date();
       const buckets = [];
-
       if (gran === 'week') {
         const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
         const weekMs = 7 * 86400000;
@@ -1200,26 +816,19 @@
           const start = endOfToday - (i + 1) * weekMs;
           const end = endOfToday - i * weekMs;
           const labelDate = new Date(end - 86400000);
-          const label = `W${8 - i}`;
           const rangeText = `${new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}–${labelDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
           const matching = logs.filter(l => l.timestamp >= start && l.timestamp < end);
-          const value = metric === 'points'
-            ? matching.reduce((s, l) => s + (l.points || 0), 0)
-            : matching.length;
-          buckets.push({ label, rangeText, value, count: matching.length });
+          const value = state.historyMetric === 'points' ? matching.reduce((s, l) => s + (l.points || 0), 0) : matching.length;
+          buckets.push({ label: `W${8 - i}`, rangeText, value });
         }
       } else {
         for (let i = 5; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
           const start = d.getTime();
           const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1).getTime();
-          const label = d.toLocaleDateString('en-US', { month: 'short' });
-          const rangeText = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
           const matching = logs.filter(l => l.timestamp >= start && l.timestamp < end);
-          const value = metric === 'points'
-            ? matching.reduce((s, l) => s + (l.points || 0), 0)
-            : matching.length;
-          buckets.push({ label, rangeText, value, count: matching.length });
+          const value = state.historyMetric === 'points' ? matching.reduce((s, l) => s + (l.points || 0), 0) : matching.length;
+          buckets.push({ label: d.toLocaleDateString('en-US', { month: 'short' }), rangeText: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), value });
         }
       }
       return buckets;
@@ -1230,43 +839,27 @@
       const maxVal = Math.max(1, ...buckets.map(b => b.value));
       const total = buckets.reduce((s, b) => s + b.value, 0);
       const avg = Math.round(total / buckets.length);
+      const selectedIdx = (state.selectedBucketIdx !== null && state.selectedBucketIdx < buckets.length) ? state.selectedBucketIdx : buckets.length - 1;
+      const selected = buckets[selectedIdx];
       const current = buckets[buckets.length - 1]?.value || 0;
       const prev = buckets[buckets.length - 2]?.value || 0;
       const delta = current - prev;
       const deltaText = delta === 0 ? 'flat' : `${delta > 0 ? '+' : ''}${delta}`;
-
-      const selectedIdx = (state.selectedBucketIdx !== null && state.selectedBucketIdx < buckets.length)
-        ? state.selectedBucketIdx
-        : buckets.length - 1;
-      const selected = buckets[selectedIdx];
-
-      const barColor = state.historyMemberId === 'all'
-        ? '#6B8E78'
-        : getMember(state.historyMemberId).color;
+      const barColor = state.historyMemberId === 'all' ? '#6B8E78' : getMember(state.historyMemberId).color;
+      const unitLabel = state.historyMetric === 'points' ? 'pts' : 'tasks';
 
       const svgBars = buckets.map((b, i) => {
-        const x = 14 + i * 47;
-        const barW = 28;
-        const chartH = 112;
+        const x = 14 + i * 47, barW = 28, chartH = 112;
         const h = Math.max(4, Math.round((b.value / maxVal) * chartH));
         const y = 16 + (chartH - h);
         const isSelected = i === selectedIdx;
-        return `
-          <g style="cursor:pointer;" onclick="selectChartBucket(${i})">
-            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${barColor}" opacity="${isSelected ? '1' : '0.45'}" />
-            <text x="${x + barW / 2}" y="148" text-anchor="middle" font-size="10.5" font-weight="${isSelected ? '700' : '500'}" fill="${isSelected ? '#2D2A26' : '#6E685F'}">${b.label}</text>
-          </g>
-        `;
+        return `<g style="cursor:pointer;" onclick="selectChartBucket(${i})"><rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${barColor}" opacity="${isSelected ? '1' : '0.45'}" /><text x="${x + barW / 2}" y="148" text-anchor="middle" font-size="10.5" font-weight="${isSelected ? '700' : '500'}" fill="${isSelected ? '#2D2A26' : '#6E685F'}">${b.label}</text></g>`;
       }).join('');
 
       const memberChips = [
         `<button class="chip ${state.historyMemberId === 'all' ? 'active' : ''}" style="padding:4px 10px;font-size:0.74rem;" onclick="setHistoryMember('all')">Household</button>`,
-        ...state.members.map(m =>
-          `<button class="chip ${state.historyMemberId === m.id ? 'active' : ''}" style="padding:4px 10px;font-size:0.74rem;" onclick="setHistoryMember('${m.id}')">${m.name}</button>`
-        )
+        ...state.members.map(m => `<button class="chip ${state.historyMemberId === m.id ? 'active' : ''}" style="padding:4px 10px;font-size:0.74rem;" onclick="setHistoryMember('${m.id}')">${m.name}</button>`)
       ].join('');
-
-      const unitLabel = state.historyMetric === 'points' ? 'pts' : 'tasks';
 
       return `
         <div class="chart-card">
@@ -1298,31 +891,8 @@
       `;
     }
 
-    function setHistoryGranularity(g) {
-      state.historyGranularity = g;
-      state.selectedBucketIdx = null;
-      saveState();
-      render();
-    }
-
-    function setHistoryMetric(m) {
-      state.historyMetric = m;
-      saveState();
-      render();
-    }
-
-    function setHistoryMember(id) {
-      state.historyMemberId = id;
-      saveState();
-      render();
-    }
-
-    function selectChartBucket(idx) {
-      state.selectedBucketIdx = idx;
-      render();
-    }
-
     function renderHeader() {
+      updateSyncBadge();
       const onboarding = needsOnboarding();
       document.getElementById('headerRight').style.display = onboarding ? 'none' : 'flex';
       document.getElementById('bottomNav').style.display = onboarding ? 'none' : 'grid';
@@ -1349,128 +919,116 @@
         bottomNav.style.gridTemplateColumns = 'repeat(3, 1fr)';
         if (state.activeTab === 'leaderboard') state.activeTab = 'tasks';
       }
-
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
     }
 
     function renderOnboarding(container) {
+      const hasPreview = invitePreviewRoom && invitePreviewRoom.roomCode === (inviteCodeFromUrl || invitePreviewRoom.roomCode);
+      let joinHtml = '';
+      if (inviteLoading) {
+        joinHtml = `<p style="text-align:center;color:var(--text-muted);padding:16px 0;">Looking up household...</p>`;
+      } else if (hasPreview) {
+        const claimCards = invitePreviewRoom.members.map(m => `
+          <div class="claim-card" onclick="claimProfileFromInvite('${m.id}')">
+            <div class="avatar-dot" style="background:${m.color};width:38px;height:38px;font-size:0.95rem;">${renderAvatarContent(m)}</div>
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:0.95rem;">${m.name}${m.id === invitePreviewRoom.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted);">Tap to claim this profile</div>
+            </div>
+            <span style="color:var(--sage);font-weight:700;">→</span>
+          </div>
+        `).join('');
+        joinHtml = `
+          <div style="margin-bottom:10px;">
+            <div style="font-size:0.76rem;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:0.05em;">Joining ${invitePreviewRoom.roomCode}</div>
+            <p class="welcome-sub" style="margin:4px 0 12px;">Claim your profile below, or add yourself if you're not listed.</p>
+          </div>
+          ${claimCards}
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+          <div class="field">
+            <label>Not on the list? Add your name</label>
+            <div style="display:flex;gap:8px;">
+              <input id="joinNewMemberName" type="text" placeholder="Your name" />
+              <button class="btn btn-primary" style="flex:0 0 auto;" onclick="claimProfileFromInvite(null)">Join</button>
+            </div>
+          </div>
+        `;
+      } else {
+        joinHtml = `
+          <div class="field">
+            <label>Household Code</label>
+            <input id="joinRoomCode" type="text" maxlength="8" value="${inviteCodeFromUrl}" placeholder="e.g., K7M2P9" style="text-transform:uppercase;" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="lookupJoinCode()">Find Household & Claim Profile</button>
+        `;
+      }
+
       container.innerHTML = `
         <div class="welcome-card">
-          <div class="welcome-eyebrow">Welcome</div>
+          <div class="welcome-eyebrow">${cloudEnabled ? 'Firestore Sync Ready' : 'Local Mode (Add Firebase Config for Sync)'}</div>
           <h2 class="welcome-title">Let's get productive and stop guessing.</h2>
-          <p class="welcome-sub">Track what's coming up next—chores, bills, car maintenance, and one-off to-dos—solo or with your whole household.</p>
-
-          <div class="field">
-            <label>Your Name (Household Lead)</label>
-            <input id="setupLeadName" type="text" placeholder="e.g., Alex" />
+          <p class="welcome-sub">Start a fresh household with a 4-digit Lead PIN, or join an existing household to claim your profile.</p>
+          <div class="mode-tabs">
+            <button class="mode-tab ${onboardingMode === 'create' ? 'active' : ''}" onclick="setOnboardingMode('create')">Create Household</button>
+            <button class="mode-tab ${onboardingMode === 'join' ? 'active' : ''}" onclick="setOnboardingMode('join')">Join Code</button>
           </div>
-
-          <div class="field">
-            <label>Other Household Members (Optional)</label>
-            <input id="setupOtherMembers" type="text" placeholder="Comma-separated, e.g., Sam, Maya" />
-          </div>
-
-          <div class="setting-row" style="margin-bottom:14px;">
-            <div>
-              <p class="setting-title">Start with Game Version ON</p>
-              <p class="setting-desc">Points, Early Bird bonuses, and the Leaderboard tab.</p>
+          ${onboardingMode === 'create' ? `
+            <div class="field"><label>Your Name (Household Lead)</label><input id="setupLeadName" type="text" placeholder="e.g., Alex" /></div>
+            <div class="field"><label>4-Digit Lead PIN</label><input id="setupLeadPin" type="password" inputmode="numeric" maxlength="6" placeholder="e.g., 1234" /></div>
+            <div class="field"><label>Other Members (Optional)</label><input id="setupOtherMembers" type="text" placeholder="Comma-separated, e.g., Sam, Maya" /></div>
+            <div class="setting-row" style="margin-bottom:14px;">
+              <div><p class="setting-title">Start with Game Version ON</p><p class="setting-desc">Points, Early Bird bonuses, and Board tab.</p></div>
+              <button id="setupGameSwitch" class="switch active" style="border:none;cursor:pointer;" onclick="this.classList.toggle('active')"></button>
             </div>
-            <button id="setupGameSwitch" class="switch active" style="border:none;cursor:pointer;" onclick="this.classList.toggle('active')" aria-label="Toggle Game Version"></button>
-          </div>
-
-          <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="completeOnboarding()">Get Started</button>
+            <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="completeOnboarding()">Create & Get Started</button>
+          ` : joinHtml}
         </div>
       `;
     }
 
-    function completeOnboarding() {
+    async function completeOnboarding() {
       const leadName = document.getElementById('setupLeadName').value.trim();
+      const pin = document.getElementById('setupLeadPin').value.trim();
       if (!leadName) return showToast('Enter your name to get started');
+      if (pin && pin.length < 4) return showToast('Use at least 4 digits for the Lead PIN');
 
       const othersRaw = document.getElementById('setupOtherMembers').value.trim();
       const gameOn = document.getElementById('setupGameSwitch').classList.contains('active');
-
       const leadId = 'm' + Date.now();
       const members = [{ id: leadId, name: leadName, color: PALETTE[0], avatar: null }];
 
       if (othersRaw) {
         othersRaw.split(',').map(s => s.trim()).filter(Boolean).forEach((name, idx) => {
-          members.push({
-            id: 'm' + (Date.now() + idx + 1),
-            name,
-            color: PALETTE[(idx + 1) % PALETTE.length],
-            avatar: null
-          });
+          members.push({ id: 'm' + (Date.now() + idx + 1), name, color: PALETTE[(idx + 1) % PALETTE.length], avatar: null });
         });
       }
 
-      state.members = members;
-      state.activeMemberId = leadId;
-      state.leadMemberId = leadId;
-      state.gamificationEnabled = gameOn;
-      state.activeTab = 'tasks';
+      state = {
+        ...defaultState(),
+        roomCode: generateRoomCode(),
+        leadPinHash: pin ? await hashPin(pin) : '',
+        members,
+        activeMemberId: leadId,
+        leadMemberId: leadId,
+        gamificationEnabled: gameOn
+      };
+      leadUnlocked = true;
       saveState();
+      subscribeToRoom(state.roomCode);
       render();
-      showToast(`Welcome, ${leadName}! Add your first task.`);
-    }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      saveState();
-      render();
-    }
-
-    function setDivision(div) {
-      state.activeDivision = div;
-      render();
-    }
-
-    function setSortMode(mode) {
-      state.sortMode = mode;
-      saveState();
-      render();
-    }
-
-    function toggleArchiveView() {
-      state.showCompletedOneTime = !state.showCompletedOneTime;
-      saveState();
-      render();
-    }
-
-    function render() {
-      renderHeader();
-      const main = document.getElementById('mainContent');
-      if (needsOnboarding()) return renderOnboarding(main);
-      if (state.activeTab === 'tasks') renderTasks(main);
-      else if (state.activeTab === 'leaderboard') renderLeaderboard(main);
-      else if (state.activeTab === 'activity') renderActivity(main);
-      else renderProfile(main);
+      showToast(`Household ${state.roomCode} ready!`);
     }
 
     function buildTaskCardHtml(t, canNudge) {
       const st = getTaskStatus(t);
       const assignee = getMember(t.assignee);
       const loggedToday = isLoggedToday(t);
-      const modeLabel = t.mode === 'calendar'
-        ? `Day ${t.dayOfMonth}`
-        : t.mode === 'interval'
-          ? `Every ${t.everyNum} ${t.everyUnit}`
-          : t.mode === 'one_time'
-            ? 'One-Time'
-            : 'Log Only';
-      const dateLabel = t.completed
-        ? `Done ${formatShortDate(t.completedAt)}`
-        : t.dueDate
-          ? `Do by: ${formatShortDate(t.dueDate)}`
-          : t.mode === 'log_only'
-            ? 'No do-by date'
-            : `Last: ${formatShortDate(t.lastDone)}`;
-
+      const modeLabel = t.mode === 'calendar' ? `Day ${t.dayOfMonth}` : t.mode === 'interval' ? `Every ${t.everyNum} ${t.everyUnit}` : t.mode === 'one_time' ? 'One-Time' : 'Log Only';
+      const dateLabel = t.completed ? `Done ${formatShortDate(t.completedAt)}` : t.dueDate ? `Do by: ${formatShortDate(t.dueDate)}` : t.mode === 'log_only' ? 'No do-by date' : `Last: ${formatShortDate(t.lastDone)}`;
       const actionBtn = t.completed
         ? `<button class="btn btn-secondary" style="flex:1;" onclick="reopenOneTimeTask('${t.id}')">Reopen Task</button>`
         : loggedToday
-          ? `<button class="btn btn-logged" disabled>Logged Today ✓</button>
-             <button class="btn btn-secondary" onclick="undoTodayLog('${t.id}')">Undo</button>`
+          ? `<button class="btn btn-logged" disabled>Logged Today ✓</button><button class="btn btn-secondary" onclick="undoTodayLog('${t.id}')">Undo</button>`
           : `<button class="btn btn-primary" onclick="logTaskDone('${t.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>`;
 
       return `
@@ -1486,11 +1044,7 @@
             </div>
             <span class="status-pill ${st.cls}">${st.label}</span>
           </div>
-          ${t.mode !== 'log_only' && !t.completed ? `
-            <div class="health-bar-bg">
-              <div class="health-bar-fill" style="width:${st.pct}%;background:${st.color};"></div>
-            </div>
-          ` : ''}
+          ${t.mode !== 'log_only' && !t.completed ? `<div class="health-bar-bg"><div class="health-bar-fill" style="width:${st.pct}%;background:${st.color};"></div></div>` : ''}
           ${t.notes ? `<div class="task-note-preview">📝 ${t.notes}</div>` : ''}
           <div class="task-actions" onclick="event.stopPropagation()">
             ${actionBtn}
@@ -1502,21 +1056,12 @@
 
     function renderTasks(container) {
       if (state.tasks.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>Ready to get productive?</h3>
-            <p>You have a clean slate. Add your first recurring chore, bill, vehicle task, or one-time to-do to see what's coming up next.</p>
-            <button class="btn btn-primary" style="width:100%;" onclick="openAddTaskModal()">+ Add Your First Task</button>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><h3>Ready to get productive?</h3><p>Add your first recurring chore, bill, vehicle task, or one-time to-do to see what's coming up next.</p><button class="btn btn-primary" style="width:100%;" onclick="openAddTaskModal()">+ Add Your First Task</button></div>`;
         return;
       }
 
       const divisions = ['All', 'General', 'One-Time', 'Home & Living', 'Vehicles', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
-      const chipsHtml = divisions.map(d =>
-        `<button class="chip ${state.activeDivision === d ? 'active' : ''}" onclick="setDivision('${d}')">${d}</button>`
-      ).join('');
-
+      const chipsHtml = divisions.map(d => `<button class="chip ${state.activeDivision === d ? 'active' : ''}" onclick="setDivision('${d}')">${d}</button>`).join('');
       const completedCount = state.tasks.filter(t => t.mode === 'one_time' && t.completed).length;
       const canNudge = isCurrentMemberLead() && state.leadToolsEnabled;
 
@@ -1527,104 +1072,59 @@
         if (state.activeDivision === 'One-Time') return t.mode === 'one_time';
         return t.division === state.activeDivision;
       });
-
       const sorted = [...filtered].sort((a, b) => getTaskStatus(a).diffDays - getTaskStatus(b).diffDays);
 
       let listHtml = '';
       if (state.sortMode === 'urgency') {
-        const overdue = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays < 0);
-        const soon = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 0 && getTaskStatus(t).diffDays <= 5);
-        const upcoming = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays > 5 && getTaskStatus(t).diffDays < 9000);
-        const unscheduled = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 9000);
-        const done = sorted.filter(t => t.completed);
-
-        if (overdue.length) listHtml += `<div class="subcat-title">Overdue (${overdue.length})</div>` + overdue.map(t => buildTaskCardHtml(t, canNudge)).join('');
-        if (soon.length) listHtml += `<div class="subcat-title">Up Next · Next 5 Days (${soon.length})</div>` + soon.map(t => buildTaskCardHtml(t, canNudge)).join('');
-        if (upcoming.length) listHtml += `<div class="subcat-title">Coming Up (${upcoming.length})</div>` + upcoming.map(t => buildTaskCardHtml(t, canNudge)).join('');
-        if (unscheduled.length) listHtml += `<div class="subcat-title">No Date Set (${unscheduled.length})</div>` + unscheduled.map(t => buildTaskCardHtml(t, canNudge)).join('');
-        if (done.length) listHtml += `<div class="subcat-title">Completed (${done.length})</div>` + done.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        const groups = [
+          ['Overdue', sorted.filter(t => !t.completed && getTaskStatus(t).diffDays < 0)],
+          ['Up Next · Next 5 Days', sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 0 && getTaskStatus(t).diffDays <= 5)],
+          ['Coming Up', sorted.filter(t => !t.completed && getTaskStatus(t).diffDays > 5 && getTaskStatus(t).diffDays < 9000)],
+          ['No Date Set', sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 9000)],
+          ['Completed', sorted.filter(t => t.completed)]
+        ];
+        groups.forEach(([label, items]) => {
+          if (items.length) listHtml += `<div class="subcat-title">${label} (${items.length})</div>` + items.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        });
       } else if (state.sortMode === 'category') {
-        const groups = {};
-        sorted.forEach(t => {
-          const key = `${t.division} · ${t.subcat || 'General'}`;
-          if (!groups[key]) groups[key] = [];
-          groups[key].push(t);
-        });
-        Object.keys(groups).forEach(key => {
-          listHtml += `<div class="subcat-title">${key}</div>` + groups[key].map(t => buildTaskCardHtml(t, canNudge)).join('');
-        });
+        const map = {};
+        sorted.forEach(t => { (map[`${t.division} · ${t.subcat || 'General'}`] ??= []).push(t); });
+        Object.keys(map).forEach(k => { listHtml += `<div class="subcat-title">${k}</div>` + map[k].map(t => buildTaskCardHtml(t, canNudge)).join(''); });
       } else {
-        const groups = {};
-        sorted.forEach(t => {
-          const owner = getMember(t.assignee).name;
-          if (!groups[owner]) groups[owner] = [];
-          groups[owner].push(t);
-        });
-        Object.keys(groups).forEach(owner => {
-          listHtml += `<div class="subcat-title">${owner}</div>` + groups[owner].map(t => buildTaskCardHtml(t, canNudge)).join('');
-        });
+        const map = {};
+        sorted.forEach(t => { (map[getMember(t.assignee).name] ??= []).push(t); });
+        Object.keys(map).forEach(k => { listHtml += `<div class="subcat-title">${k}</div>` + map[k].map(t => buildTaskCardHtml(t, canNudge)).join(''); });
       }
 
-      const sortBar = `
-        <div class="sort-bar">
-          <span class="sort-label">Organize By</span>
-          <select class="sort-select" onchange="setSortMode(this.value)">
-            <option value="urgency" ${state.sortMode === 'urgency' ? 'selected' : ''}>Most Pressing</option>
-            <option value="category" ${state.sortMode === 'category' ? 'selected' : ''}>Category / Type</option>
-            <option value="person" ${state.sortMode === 'person' ? 'selected' : ''}>Person</option>
-          </select>
-        </div>
-      `;
-
-      const archiveBtn = completedCount > 0
-        ? `<button class="btn archive-toggle" onclick="toggleArchiveView()">${state.showCompletedOneTime ? 'Hide' : 'Show'} Completed One-Time Tasks (${completedCount})</button>`
-        : '';
-
-      container.innerHTML = `${sortBar}<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks in this view yet. Tap + to add one!</p>'}${archiveBtn}`;
+      const sortBar = `<div class="sort-bar"><span class="sort-label">Organize By</span><select class="sort-select" onchange="setSortMode(this.value)"><option value="urgency" ${state.sortMode === 'urgency' ? 'selected' : ''}>Most Pressing</option><option value="category" ${state.sortMode === 'category' ? 'selected' : ''}>Category / Type</option><option value="person" ${state.sortMode === 'person' ? 'selected' : ''}>Person</option></select></div>`;
+      const archiveBtn = completedCount > 0 ? `<button class="btn archive-toggle" onclick="toggleArchiveView()">${state.showCompletedOneTime ? 'Hide' : 'Show'} Completed One-Time Tasks (${completedCount})</button>` : '';
+      container.innerHTML = `${sortBar}<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks in this view yet.</p>'}${archiveBtn}`;
     }
 
     function renderLeaderboard(container) {
       const p = state.leaderboardPeriod;
-      const ranked = state.members
-        .map(m => ({ ...m, pts: getMemberPoints(m.id, p), early: getMemberEarlyCount(m.id, p) }))
-        .sort((a, b) => b.pts - a.pts);
-
-      const first = ranked[0];
-      const second = ranked[1];
-      const third = ranked[2];
+      const ranked = state.members.map(m => ({ ...m, pts: getMemberPoints(m.id, p), early: getMemberEarlyCount(m.id, p) })).sort((a, b) => b.pts - a.pts);
+      const [first, second, third] = ranked;
       const canEditGoal = isCurrentMemberLead() && state.leadToolsEnabled;
 
-      const podiumHtml = `
-        <div class="podium">
-          ${second ? `<div class="podium-spot rank-2">
-            <div class="podium-avatar" style="background:${second.color}">${renderAvatarContent(second)}</div>
-            <div class="podium-name">${second.name}</div>
-            <div class="podium-pts">${second.pts} pts</div>
-            <div class="podium-block">2</div>
-          </div>` : ''}
-          ${first ? `<div class="podium-spot rank-1">
-            <div class="podium-avatar" style="background:${first.color}">${renderAvatarContent(first)}</div>
-            <div class="podium-name">${first.name}</div>
-            <div class="podium-pts">${first.pts} pts</div>
-            <div class="podium-block">1</div>
-          </div>` : ''}
-          ${third ? `<div class="podium-spot rank-3">
-            <div class="podium-avatar" style="background:${third.color}">${renderAvatarContent(third)}</div>
-            <div class="podium-name">${third.name}</div>
-            <div class="podium-pts">${third.pts} pts</div>
-            <div class="podium-block">3</div>
-          </div>` : ''}
+      const podiumHtml = `<div class="podium">${[
+        [second, 'rank-2', 2],
+        [first, 'rank-1', 1],
+        [third, 'rank-3', 3]
+      ].filter(([m]) => m).map(([m, cls, pos]) => `
+        <div class="podium-spot ${cls}">
+          <div class="podium-avatar" style="background:${m.color}">${renderAvatarContent(m)}</div>
+          <div class="podium-name">${m.name}</div>
+          <div class="podium-pts">${m.pts} pts</div>
+          <div class="podium-block">${pos}</div>
         </div>
-      `;
+      `).join('')}</div>`;
 
-      const rowsHtml = ranked.map((m, idx) => `
+      const rowsHtml = ranked.map((m, i) => `
         <div class="rank-row">
-          <div class="rank-num">#${idx + 1}</div>
+          <div class="rank-num">#${i + 1}</div>
           <div class="avatar-dot" style="background:${m.color};width:32px;height:32px;font-size:0.85rem;">${renderAvatarContent(m)}</div>
-          <div class="rank-info">
-            <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
-            <div class="rank-sub">${m.early} Early Bird bonus${m.early === 1 ? '' : 'es'}</div>
-          </div>
+          <div class="rank-info"><div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div><div class="rank-sub">${m.early} Early Bird bonus${m.early === 1 ? '' : 'es'}</div></div>
           <div style="font-weight:700;color:var(--sage);">${m.pts} pts</div>
         </div>
       `).join('');
@@ -1643,61 +1143,24 @@
           </div>
           <p class="goal-text">${state.familyGoal || (canEditGoal ? 'Tap Edit to set a household reward!' : 'No goal set yet.')}</p>
         </div>
-        ${podiumHtml}
-        ${rowsHtml}
+        ${podiumHtml}${rowsHtml}
       `;
-    }
-
-    function setPeriod(period) {
-      state.leaderboardPeriod = period;
-      saveState();
-      render();
-    }
-
-    function editGoal() {
-      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can edit the goal.');
-      const next = prompt('Update Family Goal / Reward:', state.familyGoal);
-      if (next !== null) {
-        state.familyGoal = next.trim();
-        saveState();
-        render();
-        showToast('Family goal updated!');
-      }
     }
 
     function renderActivity(container) {
       const sorted = [...state.logs].sort((a, b) => b.timestamp - a.timestamp);
-      const html = sorted.map(l => {
+      container.innerHTML = sorted.map(l => {
         const m = getMember(l.memberId);
         const dt = new Date(l.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-        return `
-          <div class="activity-item">
-            <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${renderAvatarContent(m)}</div>
-            <div class="activity-body">
-              <p class="activity-title"><strong>${m.name}</strong> completed <strong>${l.taskTitle}</strong> ${state.gamificationEnabled ? `<span style="color:var(--sage);font-weight:700;">+${l.points}</span>` : ''}</p>
-              <div class="activity-time">${dt}</div>
-              ${l.note ? `<div class="activity-note">${l.note}</div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = html || `
-        <div class="empty-state">
-          <h3>No activity yet</h3>
-          <p>When you log a task as done, it will show up here so the whole household stays in sync.</p>
-        </div>
-      `;
+        return `<div class="activity-item"><div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${renderAvatarContent(m)}</div><div class="activity-body"><p class="activity-title"><strong>${m.name}</strong> completed <strong>${l.taskTitle}</strong> ${state.gamificationEnabled ? `<span style="color:var(--sage);font-weight:700;">+${l.points}</span>` : ''}</p><div class="activity-time">${dt}</div>${l.note ? `<div class="activity-note">${l.note}</div>` : ''}</div></div>`;
+      }).join('') || `<div class="empty-state"><h3>No activity yet</h3><p>Logged completions appear here in real time.</p></div>`;
     }
 
     function renderProfile(container) {
       const active = getMember(state.activeMemberId);
       const lead = getMember(state.leadMemberId);
       const isLead = isCurrentMemberLead();
-
-      const memberOptions = state.members.map(m =>
-        `<option value="${m.id}" ${m.id === state.leadMemberId ? 'selected' : ''}>${m.name}</option>`
-      ).join('');
+      const memberOptions = state.members.map(m => `<option value="${m.id}" ${m.id === state.leadMemberId ? 'selected' : ''}>${m.name}</option>`).join('');
 
       container.innerHTML = `
         <div class="profile-card">
@@ -1705,7 +1168,7 @@
             <div class="avatar-dot" style="background:${active.color};width:52px;height:52px;font-size:1.25rem;">${renderAvatarContent(active)}</div>
             <div style="flex:1;">
               <div style="font-weight:700;font-size:1rem;">${active.name}${isLead ? '<span class="lead-badge">Lead</span>' : ''}</div>
-              <div style="font-size:0.78rem;color:var(--text-muted);">${state.gamificationEnabled ? `${getMemberPoints(active.id, 'all')} pts all-time · ` : ''}Current Lead: ${lead.name}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${state.gamificationEnabled ? `${getMemberPoints(active.id, 'all')} pts · ` : ''}Lead: ${lead.name}</div>
             </div>
             <button class="btn btn-secondary" onclick="openMemberSwitcher()">Switch</button>
           </div>
@@ -1716,30 +1179,43 @@
         </div>
 
         <div class="profile-card">
-          <h3 class="chart-title" style="margin-bottom:10px;">Household Lead & Game Settings</h3>
+          <h3 class="chart-title" style="margin-bottom:8px;">Invite Family & Sync</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <span class="code-box">${state.roomCode || 'LOCAL'}</span>
+            <button class="btn btn-secondary" onclick="copyRoomCode()">Copy Code</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="copyInviteLink()">Copy Invite Link</button>
+            <button class="btn btn-secondary" onclick="shareInviteLink()">Share</button>
+          </div>
+          <p class="setting-desc" style="margin-top:8px;">${cloudEnabled ? 'Anyone who opens the invite link can claim their profile and log tasks from their own phone.' : 'Local-only mode. Paste FIREBASE_CONFIG in index.html so the invite link works across phones.'}</p>
+        </div>
 
+        <div class="profile-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 class="chart-title">Household Lead & Goal</h3>
+            ${state.leadPinHash ? `<button class="btn btn-secondary" style="padding:4px 9px;font-size:0.72rem;" onclick="togglePinLock()">${leadUnlocked ? 'Lock PIN' : 'Unlock PIN'}</button>` : ''}
+          </div>
           <div class="field" style="margin-bottom:12px;">
-            <label>Who Is the Household Lead?</label>
-            <select onchange="setLeadMember(this.value)">${memberOptions}</select>
-          </div>
-
-          <div class="setting-row">
-            <div>
-              <p class="setting-title">Game Version (Leaderboard & Points)</p>
-              <p class="setting-desc">Show points, Early Bird bonuses, and the Board tab.</p>
+            <label>Family Goal / Reward</label>
+            <div style="display:flex;gap:8px;">
+              <input id="profileGoalInput" type="text" value="${(state.familyGoal || '').replace(/"/g, '&quot;')}" placeholder="e.g., Takeout night when we hit 500 pts!" />
+              <button class="btn btn-primary" style="flex:0 0 auto;" onclick="saveGoalFromProfile()">Save</button>
             </div>
-            <button class="switch ${state.gamificationEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" ${!isLead ? 'disabled' : ''} onclick="toggleGamification()" aria-label="Toggle Game Version"></button>
           </div>
-
+          <div class="field" style="margin-bottom:12px;"><label>Household Lead</label><select onchange="setLeadMember(this.value)">${memberOptions}</select></div>
           <div class="setting-row">
-            <div>
-              <p class="setting-title">Lead Nudges & Goal Edits</p>
-              <p class="setting-desc">Enable Gentle Nudge buttons and family reward editing.</p>
-            </div>
-            <button class="switch ${state.leadToolsEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" ${!isLead ? 'disabled' : ''} onclick="toggleLeadTools()" aria-label="Toggle Lead Tools"></button>
+            <div><p class="setting-title">Game Version</p><p class="setting-desc">Points, Early Bird bonuses, and Board tab.</p></div>
+            <button class="switch ${state.gamificationEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" onclick="toggleGamification()"></button>
           </div>
-
-          ${!isLead ? `<div class="lock-note">Switch to <strong>${lead.name}</strong> (or change the Lead above) to toggle Game Version or Lead tools.</div>` : ''}
+          <div class="setting-row">
+            <div><p class="setting-title">Lead Nudges & Goal Edits</p><p class="setting-desc">Gentle Nudge buttons and family reward editing.</p></div>
+            <button class="switch ${state.leadToolsEnabled ? 'active' : ''}" style="border:none;cursor:pointer;" onclick="toggleLeadTools()"></button>
+          </div>
+          <div class="setting-row">
+            <div><p class="setting-title">4-Digit Lead PIN</p><p class="setting-desc">${state.leadPinHash ? 'PIN protection is active.' : 'No PIN set yet.'}</p></div>
+            <button class="btn btn-secondary" style="padding:6px 10px;font-size:0.76rem;" onclick="changeLeadPin()">${state.leadPinHash ? 'Change' : 'Set PIN'}</button>
+          </div>
         </div>
 
         <div class="profile-card">
@@ -1747,17 +1223,12 @@
           ${state.members.map(m => `
             <div class="rank-row" style="margin-bottom:6px;">
               <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${renderAvatarContent(m)}</div>
-              <div class="rank-info">
-                <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
-              </div>
+              <div class="rank-info"><div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div></div>
               ${m.id !== state.activeMemberId ? `<button class="btn btn-secondary" style="padding:5px 10px;font-size:0.74rem;" onclick="selectMember('${m.id}')">Use</button>` : '<span style="font-size:0.74rem;color:var(--sage);font-weight:700;">Active</span>'}
             </div>
           `).join('')}
           <div class="field" style="margin-top:10px;margin-bottom:0;">
-            <div style="display:flex;gap:8px;">
-              <input id="profileAddMemberName" type="text" placeholder="Add family member" />
-              <button class="btn btn-secondary" onclick="addFamilyMemberFromProfile()">Add</button>
-            </div>
+            <div style="display:flex;gap:8px;"><input id="profileAddMemberName" type="text" placeholder="Add family member" /><button class="btn btn-secondary" onclick="addFamilyMemberFromProfile()">Add</button></div>
           </div>
         </div>
 
@@ -1765,315 +1236,279 @@
       `;
     }
 
-    function setLeadMember(memberId) {
-      state.leadMemberId = memberId;
-      saveState();
-      const lead = getMember(memberId);
-      render();
-      showToast(`${lead.name} is now the Household Lead`);
+    function render() {
+      renderHeader();
+      const main = document.getElementById('mainContent');
+      if (needsOnboarding()) return renderOnboarding(main);
+      if (state.activeTab === 'tasks') renderTasks(main);
+      else if (state.activeTab === 'leaderboard') renderLeaderboard(main);
+      else if (state.activeTab === 'activity') renderActivity(main);
+      else renderProfile(main);
     }
 
-    function toggleGamification() {
-      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can change Game Version.');
-      state.gamificationEnabled = !state.gamificationEnabled;
-      if (!state.gamificationEnabled && state.activeTab === 'leaderboard') {
-        state.activeTab = 'tasks';
-      }
-      saveState();
-      render();
-      showToast(state.gamificationEnabled ? 'Game Version ON' : 'Game Version OFF');
-    }
-
-    function toggleLeadTools() {
-      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can toggle Lead tools.');
-      state.leadToolsEnabled = !state.leadToolsEnabled;
-      saveState();
-      render();
-      showToast(state.leadToolsEnabled ? 'Lead tools ON' : 'Lead tools OFF');
-    }
-
-    function logTaskDone(taskId, customNote = '') {
-      const task = state.tasks.find(t => t.id === taskId);
-      if (!task) return;
-      if (isLoggedToday(task) && task.mode !== 'one_time') {
-        return showToast('Already logged today! Tap Undo if needed.');
-      }
-      const st = getTaskStatus(task);
-      const active = state.members.find(m => m.id === state.activeMemberId) || state.members[0];
-      const todayIso = todayIsoStr();
-
-      task.prevLastDone = task.lastDone || '';
-      task.lastDone = todayIso;
-      if (task.mode === 'one_time') {
-        task.completed = true;
-        task.completedAt = todayIso;
-      }
-      if (customNote.trim()) task.notes = customNote.trim();
-
-      state.logs.push({
-        id: 'l' + Date.now(),
-        taskId: task.id,
-        taskTitle: task.title,
-        memberId: active.id,
-        points: st.points,
-        isEarly: st.cls === 'status-fresh',
-        timestamp: Date.now(),
-        note: customNote.trim()
-      });
-
-      saveState();
-      render();
-      showToast(state.gamificationEnabled
-        ? `Nice! +${st.points} pts credited to ${active.name}`
-        : `Logged "${task.title}" for ${active.name}`
-      );
-    }
-
-    function undoTodayLog(taskId) {
-      const task = state.tasks.find(t => t.id === taskId);
-      if (!task) return;
-      task.lastDone = task.prevLastDone || '';
-      delete task.prevLastDone;
-
-      const idx = [...state.logs].reverse().findIndex(l => l.taskId === taskId);
-      if (idx !== -1) {
-        const realIdx = state.logs.length - 1 - idx;
-        state.logs.splice(realIdx, 1);
-      }
-
-      saveState();
-      render();
-      showToast(`Undid today's log for "${task.title}"`);
-    }
-
-    function reopenOneTimeTask(taskId) {
-      const task = state.tasks.find(t => t.id === taskId);
-      if (!task) return;
-      task.completed = false;
-      task.completedAt = null;
-      saveState();
-      render();
-      showToast('One-time task reopened');
-    }
-
-    function sendGentleNudge(taskId) {
-      if (!isCurrentMemberLead()) return showToast('Only the Household Lead can send nudges.');
-      const task = state.tasks.find(t => t.id === taskId);
-      const assignee = getMember(task.assignee);
-      const targetLabel = assignee.isGeneral ? 'the household (General)' : assignee.name;
-      showToast(`Gentle nudge sent to ${targetLabel} for "${task.title}"`);
-    }
-
-    function openTaskDrawer(taskId) {
-      const task = state.tasks.find(t => t.id === taskId);
-      if (!task) return;
-      const st = getTaskStatus(task);
-      const defaultBase = task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25;
-      const isLogOnly = task.mode === 'log_only';
-      const loggedToday = isLoggedToday(task);
-
-      document.getElementById('taskDrawerBody').innerHTML = `
-        <h2>${task.title}</h2>
-        <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;">
-          <span class="status-pill ${st.cls}">${st.label}</span>
-          <span style="font-size:0.8rem;color:var(--text-muted);">${task.dueDate ? 'Do by' : 'Next'}: ${st.nextDueText}</span>
-        </div>
-        <div class="field">
-          <label>Notes / Details</label>
-          <textarea id="editNote" rows="3">${task.notes || ''}</textarea>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label>Assigned To</label>
-            <select id="editAssignee">${buildAssigneeOptions(task.assignee)}</select>
+    Object.assign(window, {
+      setOnboardingMode(m) { onboardingMode = m; render(); },
+      completeOnboarding,
+      async lookupJoinCode() {
+        if (!cloudEnabled) return showToast('Add FIREBASE_CONFIG first to join a cloud household.');
+        const code = document.getElementById('joinRoomCode').value.trim().toUpperCase();
+        if (!code) return showToast('Enter a household code');
+        await loadInvitePreview(code);
+      },
+      claimProfileFromInvite(memberId) {
+        if (!invitePreviewRoom) return;
+        let targetId = memberId;
+        if (!targetId) {
+          const newName = (document.getElementById('joinNewMemberName')?.value || '').trim();
+          if (!newName) return showToast('Enter your name first');
+          targetId = 'm' + Date.now();
+          invitePreviewRoom.members.push({ id: targetId, name: newName, color: PALETTE[invitePreviewRoom.members.length % PALETTE.length], avatar: null });
+        }
+        state = { ...invitePreviewRoom, activeMemberId: targetId, activeTab: 'tasks' };
+        invitePreviewRoom = null;
+        if (window.location.search.includes('join=')) window.history.replaceState({}, '', window.location.pathname);
+        saveState(!memberId);
+        subscribeToRoom(state.roomCode);
+        render();
+        showToast(`Welcome, ${getMember(targetId).name}!`);
+      },
+      copyInviteLink() { navigator.clipboard?.writeText(getInviteUrl()); showToast('Invite link copied!'); },
+      async shareInviteLink() {
+        const url = getInviteUrl();
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Join our household on The Last Time I...', text: `Claim your profile in household ${state.roomCode}:`, url }); } catch (e) {}
+        } else {
+          navigator.clipboard?.writeText(url);
+          showToast('Invite link copied!');
+        }
+      },
+      async saveGoalFromProfile() {
+        if (!(await requireLeadPin('set the family goal'))) return;
+        const val = document.getElementById('profileGoalInput').value.trim();
+        state.familyGoal = val; saveState(); render(); showToast(val ? 'Family goal saved!' : 'Family goal cleared');
+      },
+      switchTab(t) { state.activeTab = t; saveState(false); render(); },
+      setDivision(d) { state.activeDivision = d; render(); },
+      setSortMode(m) { state.sortMode = m; saveState(); render(); },
+      toggleArchiveView() { state.showCompletedOneTime = !state.showCompletedOneTime; saveState(false); render(); },
+      setPeriod(p) { state.leaderboardPeriod = p; saveState(false); render(); },
+      setHistoryGranularity(g) { state.historyGranularity = g; state.selectedBucketIdx = null; saveState(false); render(); },
+      setHistoryMetric(m) { state.historyMetric = m; saveState(false); render(); },
+      setHistoryMember(id) { state.historyMemberId = id; saveState(false); render(); },
+      selectChartBucket(i) { state.selectedBucketIdx = i; render(); },
+      copyRoomCode() { navigator.clipboard?.writeText(state.roomCode); showToast(`Copied code ${state.roomCode}`); },
+      togglePinLock() { leadUnlocked = !leadUnlocked; render(); showToast(leadUnlocked ? 'PIN unlocked' : 'PIN locked'); },
+      async changeLeadPin() {
+        if (state.leadPinHash && !(await requireLeadPin('change the Lead PIN'))) return;
+        const next = prompt('Enter a new 4+ digit Lead PIN (or blank to clear):');
+        if (next === null) return;
+        const trimmed = next.trim();
+        if (trimmed && trimmed.length < 4) return showToast('PIN must be at least 4 digits');
+        state.leadPinHash = trimmed ? await hashPin(trimmed) : '';
+        leadUnlocked = true; saveState(); render(); showToast(trimmed ? 'Lead PIN updated' : 'Lead PIN cleared');
+      },
+      async setLeadMember(id) {
+        if (!(await requireLeadPin('change the Household Lead'))) return render();
+        state.leadMemberId = id; saveState(); render(); showToast(`${getMember(id).name} is now Lead`);
+      },
+      async toggleGamification() {
+        if (!(await requireLeadPin('toggle Game Version'))) return;
+        state.gamificationEnabled = !state.gamificationEnabled;
+        if (!state.gamificationEnabled && state.activeTab === 'leaderboard') state.activeTab = 'tasks';
+        saveState(); render(); showToast(state.gamificationEnabled ? 'Game Version ON' : 'Game Version OFF');
+      },
+      async toggleLeadTools() {
+        if (!(await requireLeadPin('toggle Lead tools'))) return;
+        state.leadToolsEnabled = !state.leadToolsEnabled;
+        saveState(); render(); showToast(state.leadToolsEnabled ? 'Lead tools ON' : 'Lead tools OFF');
+      },
+      async editGoal() {
+        if (!(await requireLeadPin('edit the family goal'))) return;
+        const next = prompt('Update Family Goal / Reward:', state.familyGoal);
+        if (next !== null) { state.familyGoal = next.trim(); saveState(); render(); showToast('Family goal updated!'); }
+      },
+      async sendGentleNudge(id) {
+        if (!(await requireLeadPin('send a gentle nudge'))) return;
+        const task = state.tasks.find(t => t.id === id);
+        const assignee = getMember(task.assignee);
+        showToast(`Gentle nudge sent to ${assignee.isGeneral ? 'General' : assignee.name} for "${task.title}"`);
+      },
+      triggerAvatarUpload() { document.getElementById('avatarFileInput').click(); },
+      handleAvatarSelected(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 160;
+            const ctx = canvas.getContext('2d');
+            const s = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 160, 160);
+            const active = state.members.find(m => m.id === state.activeMemberId);
+            if (active) { active.avatar = canvas.toDataURL('image/jpeg', 0.8); saveState(); render(); showToast('Profile picture updated!'); }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      },
+      removeAvatar() {
+        const active = state.members.find(m => m.id === state.activeMemberId);
+        if (active) { active.avatar = null; saveState(); render(); showToast('Profile picture removed'); }
+      },
+      logTaskDone(taskId, customNote = '') {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        if (isLoggedToday(task) && task.mode !== 'one_time') return showToast('Already logged today! Tap Undo if needed.');
+        const st = getTaskStatus(task);
+        const active = state.members.find(m => m.id === state.activeMemberId) || state.members[0];
+        const todayIso = todayIsoStr();
+        task.prevLastDone = task.lastDone || '';
+        task.lastDone = todayIso;
+        if (task.mode === 'one_time') { task.completed = true; task.completedAt = todayIso; }
+        if (customNote.trim()) task.notes = customNote.trim();
+        state.logs.push({ id: 'l' + Date.now(), taskId: task.id, taskTitle: task.title, memberId: active.id, points: st.points, isEarly: st.cls === 'status-fresh', timestamp: Date.now(), note: customNote.trim() });
+        saveState(); render();
+        showToast(state.gamificationEnabled ? `Nice! +${st.points} pts credited to ${active.name}` : `Logged "${task.title}"`);
+      },
+      undoTodayLog(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        task.lastDone = task.prevLastDone || '';
+        delete task.prevLastDone;
+        const idx = [...state.logs].reverse().findIndex(l => l.taskId === taskId);
+        if (idx !== -1) state.logs.splice(state.logs.length - 1 - idx, 1);
+        saveState(); render(); showToast(`Undid today's log for "${task.title}"`);
+      },
+      reopenOneTimeTask(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (task) { task.completed = false; task.completedAt = null; saveState(); render(); showToast('Task reopened'); }
+      },
+      openTaskDrawer(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        const st = getTaskStatus(task);
+        const defaultBase = task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25;
+        const isLogOnly = task.mode === 'log_only';
+        const loggedToday = isLoggedToday(task);
+        document.getElementById('taskDrawerBody').innerHTML = `
+          <h2>${task.title}</h2>
+          <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;"><span class="status-pill ${st.cls}">${st.label}</span><span style="font-size:0.8rem;color:var(--text-muted);">${task.dueDate ? 'Do by' : 'Next'}: ${st.nextDueText}</span></div>
+          <div class="field"><label>Notes / Details</label><textarea id="editNote" rows="3">${task.notes || ''}</textarea></div>
+          <div class="field-row">
+            <div class="field"><label>Assigned To</label><select id="editAssignee">${buildAssigneeOptions(task.assignee)}</select></div>
+            ${state.gamificationEnabled ? `<div class="field"><label>Base Points</label><input id="editPoints" type="number" min="1" max="500" value="${task.basePoints || defaultBase}" /></div>` : ''}
           </div>
-          ${state.gamificationEnabled ? `
-            <div class="field">
-              <label>Base Points</label>
-              <input id="editPoints" type="number" min="1" max="500" value="${task.basePoints || defaultBase}" />
-            </div>
-          ` : ''}
-        </div>
-        <div class="field-row">
-          ${isLogOnly ? '' : `
-            <div class="field">
-              <label>Last Done</label>
-              <input id="editLastDone" type="date" value="${task.lastDone || ''}" />
-            </div>
-          `}
-          <div class="field" style="${isLogOnly ? 'grid-column: 1 / -1;' : ''}">
-            <label>Intended "Do By" Date</label>
-            <input id="editDueDate" type="date" value="${task.dueDate || ''}" />
+          <div class="field-row">
+            ${isLogOnly ? '' : `<div class="field"><label>Last Done</label><input id="editLastDone" type="date" value="${task.lastDone || ''}" /></div>`}
+            <div class="field" style="${isLogOnly ? 'grid-column: 1 / -1;' : ''}"><label>Intended "Do By" Date</label><input id="editDueDate" type="date" value="${task.dueDate || ''}" /></div>
           </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn btn-primary" onclick="saveTaskEdits('${task.id}')">Save Changes</button>
-          ${!task.completed && !loggedToday
-            ? `<button class="btn btn-secondary" onclick="logFromDrawer('${task.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>`
-            : loggedToday && !task.completed
-              ? `<button class="btn btn-secondary" onclick="undoFromDrawer('${task.id}')">Undo Today</button>`
-              : ''
-          }
-        </div>
-        <button class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="deleteTask('${task.id}')">Delete Task</button>
-      `;
-      document.getElementById('taskOverlay').classList.add('open');
-    }
-
-    function saveTaskEdits(taskId) {
-      const task = state.tasks.find(t => t.id === taskId);
-      task.notes = document.getElementById('editNote').value.trim();
-      const rawAssignee = document.getElementById('editAssignee').value;
-      task.assignee = rawAssignee || null;
-      const ptsEl = document.getElementById('editPoints');
-      if (ptsEl) task.basePoints = Math.max(1, Number(ptsEl.value) || 10);
-      const lastDoneEl = document.getElementById('editLastDone');
-      if (lastDoneEl) task.lastDone = lastDoneEl.value;
-      const dueEl = document.getElementById('editDueDate');
-      if (dueEl) task.dueDate = dueEl.value;
-      saveState();
-      document.getElementById('taskOverlay').classList.remove('open');
-      render();
-      showToast('Task updated');
-    }
-
-    function logFromDrawer(taskId) {
-      const note = document.getElementById('editNote').value;
-      document.getElementById('taskOverlay').classList.remove('open');
-      logTaskDone(taskId, note);
-    }
-
-    function undoFromDrawer(taskId) {
-      document.getElementById('taskOverlay').classList.remove('open');
-      undoTodayLog(taskId);
-    }
-
-    function deleteTask(taskId) {
-      if (!confirm('Delete this task?')) return;
-      state.tasks = state.tasks.filter(t => t.id !== taskId);
-      saveState();
-      document.getElementById('taskOverlay').classList.remove('open');
-      render();
-      showToast('Task deleted');
-    }
-
-    function openAddTaskModal() {
-      document.getElementById('newLastDone').value = todayIsoStr();
-      document.getElementById('newDueDate').value = '';
-      document.getElementById('newPoints').value = '';
-      document.getElementById('newPointsField').style.display = state.gamificationEnabled ? 'block' : 'none';
-      document.getElementById('newAssignee').innerHTML = buildAssigneeOptions(null);
-      toggleNewModeFields();
-      document.getElementById('addOverlay').classList.add('open');
-    }
-
-    function toggleNewModeFields() {
-      const mode = document.getElementById('newMode').value;
-      const isLogOnly = mode === 'log_only';
-      document.getElementById('newIntervalFields').style.display = mode === 'interval' ? 'grid' : 'none';
-      document.getElementById('newCalendarFields').style.display = mode === 'calendar' ? 'block' : 'none';
-      document.getElementById('newLastDoneField').style.display = isLogOnly ? 'none' : 'block';
-    }
-
-    function saveNewTask() {
-      const title = document.getElementById('newTitle').value.trim();
-      if (!title) return showToast('Enter a task name');
-      const mode = document.getElementById('newMode').value;
-      const isLogOnly = mode === 'log_only';
-      const rawAssignee = document.getElementById('newAssignee').value;
-      const rawPoints = Number(document.getElementById('newPoints').value);
-      const fallbackPts = mode === 'one_time' || isLogOnly ? 10 : 25;
-
-      state.tasks.unshift({
-        id: 't' + Date.now(),
-        title,
-        division: document.getElementById('newDivision').value,
-        subcat: document.getElementById('newSubcat').value.trim() || 'General',
-        mode,
-        everyNum: Number(document.getElementById('newEveryNum').value) || 30,
-        everyUnit: document.getElementById('newEveryUnit').value,
-        dayOfMonth: Number(document.getElementById('newDayOfMonth').value) || 1,
-        dueDate: document.getElementById('newDueDate').value || '',
-        completed: false,
-        completedAt: null,
-        assignee: rawAssignee || null,
-        basePoints: rawPoints > 0 ? rawPoints : fallbackPts,
-        lastDone: isLogOnly ? '' : document.getElementById('newLastDone').value,
-        notes: document.getElementById('newNotes').value.trim()
-      });
-      saveState();
-      document.getElementById('addOverlay').classList.remove('open');
-      document.getElementById('newTitle').value = '';
-      document.getElementById('newNotes').value = '';
-      render();
-      showToast('Task added!');
-    }
-
-    function openMemberSwitcher() {
-      document.getElementById('memberList').innerHTML = state.members.map(m => `
-        <div class="rank-row" style="cursor:pointer;" onclick="selectMember('${m.id}')">
-          <div class="avatar-dot" style="background:${m.color};width:34px;height:34px;font-size:0.9rem;">${renderAvatarContent(m)}</div>
-          <div class="rank-info">
-            <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
-            ${state.gamificationEnabled ? `<div class="rank-sub">${getMemberPoints(m.id, 'all')} pts all-time</div>` : ''}
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-primary" onclick="saveTaskEdits('${task.id}')">Save Changes</button>
+            ${!task.completed && !loggedToday ? `<button class="btn btn-secondary" onclick="logFromDrawer('${task.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>` : loggedToday && !task.completed ? `<button class="btn btn-secondary" onclick="undoFromDrawer('${task.id}')">Undo Today</button>` : ''}
           </div>
-          ${m.id === state.activeMemberId ? '<span style="color:var(--sage);font-weight:700;">Active</span>' : ''}
-        </div>
-      `).join('');
-      document.getElementById('memberOverlay').classList.add('open');
-    }
+          <button class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="deleteTask('${task.id}')">Delete Task</button>
+        `;
+        document.getElementById('taskOverlay').classList.add('open');
+      },
+      saveTaskEdits(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        task.notes = document.getElementById('editNote').value.trim();
+        task.assignee = document.getElementById('editAssignee').value || null;
+        const ptsEl = document.getElementById('editPoints');
+        if (ptsEl) task.basePoints = Math.max(1, Number(ptsEl.value) || 10);
+        const lastDoneEl = document.getElementById('editLastDone');
+        if (lastDoneEl) task.lastDone = lastDoneEl.value;
+        task.dueDate = document.getElementById('editDueDate').value;
+        saveState(); document.getElementById('taskOverlay').classList.remove('open'); render(); showToast('Task updated');
+      },
+      logFromDrawer(id) { const n = document.getElementById('editNote').value; document.getElementById('taskOverlay').classList.remove('open'); window.logTaskDone(id, n); },
+      undoFromDrawer(id) { document.getElementById('taskOverlay').classList.remove('open'); window.undoTodayLog(id); },
+      deleteTask(id) { if (!confirm('Delete this task?')) return; state.tasks = state.tasks.filter(t => t.id !== id); saveState(); document.getElementById('taskOverlay').classList.remove('open'); render(); showToast('Task deleted'); },
+      openAddTaskModal() {
+        document.getElementById('newLastDone').value = todayIsoStr();
+        document.getElementById('newDueDate').value = '';
+        document.getElementById('newPoints').value = '';
+        document.getElementById('newPointsField').style.display = state.gamificationEnabled ? 'block' : 'none';
+        document.getElementById('newAssignee').innerHTML = buildAssigneeOptions(null);
+        window.toggleNewModeFields();
+        document.getElementById('addOverlay').classList.add('open');
+      },
+      toggleNewModeFields() {
+        const mode = document.getElementById('newMode').value;
+        document.getElementById('newIntervalFields').style.display = mode === 'interval' ? 'grid' : 'none';
+        document.getElementById('newCalendarFields').style.display = mode === 'calendar' ? 'block' : 'none';
+        document.getElementById('newLastDoneField').style.display = mode === 'log_only' ? 'none' : 'block';
+      },
+      saveNewTask() {
+        const title = document.getElementById('newTitle').value.trim();
+        if (!title) return showToast('Enter a task name');
+        const mode = document.getElementById('newMode').value;
+        const rawPts = Number(document.getElementById('newPoints').value);
+        state.tasks.unshift({
+          id: 't' + Date.now(), title,
+          division: document.getElementById('newDivision').value,
+          subcat: document.getElementById('newSubcat').value.trim() || 'General',
+          mode,
+          everyNum: Number(document.getElementById('newEveryNum').value) || 30,
+          everyUnit: document.getElementById('newEveryUnit').value,
+          dayOfMonth: Number(document.getElementById('newDayOfMonth').value) || 1,
+          dueDate: document.getElementById('newDueDate').value || '',
+          completed: false, completedAt: null,
+          assignee: document.getElementById('newAssignee').value || null,
+          basePoints: rawPts > 0 ? rawPts : (mode === 'one_time' || mode === 'log_only' ? 10 : 25),
+          lastDone: mode === 'log_only' ? '' : document.getElementById('newLastDone').value,
+          notes: document.getElementById('newNotes').value.trim()
+        });
+        saveState(); document.getElementById('addOverlay').classList.remove('open');
+        document.getElementById('newTitle').value = ''; document.getElementById('newNotes').value = '';
+        render(); showToast('Task added!');
+      },
+      openMemberSwitcher() {
+        document.getElementById('memberList').innerHTML = state.members.map(m => `
+          <div class="rank-row" style="cursor:pointer;" onclick="selectMember('${m.id}')">
+            <div class="avatar-dot" style="background:${m.color};width:34px;height:34px;font-size:0.9rem;">${renderAvatarContent(m)}</div>
+            <div class="rank-info"><div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>${state.gamificationEnabled ? `<div class="rank-sub">${getMemberPoints(m.id, 'all')} pts</div>` : ''}</div>
+            ${m.id === state.activeMemberId ? '<span style="color:var(--sage);font-weight:700;">Active</span>' : ''}
+          </div>
+        `).join('');
+        document.getElementById('memberOverlay').classList.add('open');
+      },
+      selectMember(id) { state.activeMemberId = id; saveState(false); document.getElementById('memberOverlay').classList.remove('open'); render(); },
+      addFamilyMember() {
+        const input = document.getElementById('addMemberName');
+        const name = input.value.trim();
+        if (!name) return;
+        state.members.push({ id: 'm' + Date.now(), name, color: PALETTE[state.members.length % PALETTE.length], avatar: null });
+        input.value = ''; saveState(); window.openMemberSwitcher(); render(); showToast(`Added ${name}!`);
+      },
+      addFamilyMemberFromProfile() {
+        const input = document.getElementById('profileAddMemberName');
+        const name = input.value.trim();
+        if (!name) return;
+        state.members.push({ id: 'm' + Date.now(), name, color: PALETTE[state.members.length % PALETTE.length], avatar: null });
+        input.value = ''; saveState(); render(); showToast(`Added ${name}!`);
+      },
+      closeOverlayOnBg(e, id) { if (e.target.id === id) document.getElementById(id).classList.remove('open'); },
+      async resetAppData() {
+        if (state.leadPinHash && !(await requireLeadPin('wipe app data'))) return;
+        if (!confirm('Wipe all members, tasks, and activity logs and start over?')) return;
+        if (unsubscribeDoc) unsubscribeDoc();
+        leadUnlocked = false;
+        state = defaultState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        render();
+        showToast('App reset to fresh start');
+      }
+    });
 
-    function selectMember(id) {
-      state.activeMemberId = id;
-      saveState();
-      document.getElementById('memberOverlay').classList.remove('open');
-      render();
+    if (inviteCodeFromUrl && needsOnboarding()) {
+      loadInvitePreview(inviteCodeFromUrl);
+    } else if (state.roomCode) {
+      subscribeToRoom(state.roomCode);
     }
-
-    function addFamilyMember() {
-      const name = document.getElementById('addMemberName').value.trim();
-      if (!name) return;
-      state.members.push({
-        id: 'm' + Date.now(),
-        name,
-        color: PALETTE[state.members.length % PALETTE.length],
-        avatar: null
-      });
-      document.getElementById('addMemberName').value = '';
-      saveState();
-      openMemberSwitcher();
-      render();
-      showToast(`Added ${name}!`);
-    }
-
-    function addFamilyMemberFromProfile() {
-      const input = document.getElementById('profileAddMemberName');
-      const name = input.value.trim();
-      if (!name) return;
-      state.members.push({
-        id: 'm' + Date.now(),
-        name,
-        color: PALETTE[state.members.length % PALETTE.length],
-        avatar: null
-      });
-      input.value = '';
-      saveState();
-      render();
-      showToast(`Added ${name}!`);
-    }
-
-    function closeOverlayOnBg(e, id) {
-      if (e.target.id === id) document.getElementById(id).classList.remove('open');
-    }
-
-    function resetAppData() {
-      if (!confirm('Wipe all members, tasks, and activity logs and start over?')) return;
-      state = defaultState();
-      saveState();
-      render();
-      showToast('App reset to fresh start');
-    }
-
     render();
   </script>
 </body>
