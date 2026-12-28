@@ -590,6 +590,16 @@
       return code;
     }
 
+    async function generateUniqueRoomCode() {
+      if (!cloudEnabled || !db) return generateRoomCode();
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const candidate = generateRoomCode();
+        const snap = await getDoc(doc(db, 'households', candidate));
+        if (!snap.exists()) return candidate;
+      }
+      return `${generateRoomCode()}${Math.floor(Math.random() * 9)}`;
+    }
+
     async function hashPin(pin) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -598,6 +608,7 @@
     function defaultState() {
       return {
         roomCode: '',
+        leadCreatedAt: 0,
         leadPinHash: '',
         activeTab: 'tasks',
         activeDivision: 'All',
@@ -792,6 +803,72 @@
       return new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function formatIcsDate(dateStr) { return dateStr.replace(/-/g, ''); }
+
+    function addDaysToIso(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split('T')[0];
+    }
+
+    function escapeIcsText(str = '') {
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\n/g, '\\n');
+    }
+
+    function getTaskCalendarDate(task) {
+      if (task.dueDate) return task.dueDate;
+      const today = todayIsoStr();
+      if (task.mode === 'calendar') {
+        const now = new Date();
+        const dom = Math.min(Number(task.dayOfMonth) || 1, 28);
+        const candidate = new Date(now.getFullYear(), now.getMonth(), dom);
+        if (candidate < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+          candidate.setMonth(candidate.getMonth() + 1);
+        }
+        return candidate.toISOString().split('T')[0];
+      }
+      if (task.mode === 'interval') {
+        const base = task.lastDone || today;
+        return addDaysToIso(base, daysFromInterval(Number(task.everyNum) || 30, task.everyUnit || 'days'));
+      }
+      return today;
+    }
+
+    function buildTaskIcs(task) {
+      const startIso = getTaskCalendarDate(task);
+      const endIso = addDaysToIso(startIso, 1);
+      const assignee = getMember(task.assignee);
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//The Last Time I//EN',
+        'BEGIN:VEVENT',
+        `UID:${task.id}@thelasttimei`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+        `DTSTART;VALUE=DATE:${formatIcsDate(startIso)}`,
+        `DTEND;VALUE=DATE:${formatIcsDate(endIso)}`,
+        `SUMMARY:${escapeIcsText(task.title)}`,
+        `DESCRIPTION:${escapeIcsText([task.division, task.subcat, assignee.isGeneral ? '' : `Assigned: ${assignee.name}`, task.notes].filter(Boolean).join(' · '))}`
+      ];
+
+      if (!task.dueDate && task.mode === 'interval') {
+        const freqMap = { days: 'DAILY', weeks: 'WEEKLY', months: 'MONTHLY', years: 'YEARLY' };
+        const freq = freqMap[task.everyUnit] || 'DAILY';
+        const interval = Math.max(1, Number(task.everyNum) || 1);
+        lines.push(`RRULE:FREQ=${freq};INTERVAL=${interval}`);
+      } else if (!task.dueDate && task.mode === 'calendar') {
+        const dom = Math.min(Math.max(1, Number(task.dayOfMonth) || 1), 31);
+        lines.push(`RRULE:FREQ=MONTHLY;BYMONTHDAY=${dom}`);
+      }
+
+      lines.push('END:VEVENT', 'END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
     function getMemberPoints(memberId, period) {
       const now = Date.now();
       const cutoff = period === 'week' ? now - 7 * 86400000 : period === 'month' ? now - 30 * 86400000 : 0;
@@ -967,14 +1044,14 @@
         <div class="welcome-card">
           <div class="welcome-eyebrow">${cloudEnabled ? 'Firestore Sync Ready' : 'Local Mode (Add Firebase Config for Sync)'}</div>
           <h2 class="welcome-title">Let's get productive and stop guessing.</h2>
-          <p class="welcome-sub">Start a fresh household with a 4-digit Lead PIN, or join an existing household to claim your profile.</p>
+          <p class="welcome-sub">Start a fresh household (with an optional Lead PIN), or join an existing household to claim your profile.</p>
           <div class="mode-tabs">
             <button class="mode-tab ${onboardingMode === 'create' ? 'active' : ''}" onclick="setOnboardingMode('create')">Create Household</button>
             <button class="mode-tab ${onboardingMode === 'join' ? 'active' : ''}" onclick="setOnboardingMode('join')">Join Code</button>
           </div>
           ${onboardingMode === 'create' ? `
             <div class="field"><label>Your Name (Household Lead)</label><input id="setupLeadName" type="text" placeholder="e.g., Alex" /></div>
-            <div class="field"><label>4-Digit Lead PIN</label><input id="setupLeadPin" type="password" inputmode="numeric" maxlength="6" placeholder="e.g., 1234" /></div>
+            <div class="field"><label>4-Digit Lead PIN (Optional)</label><input id="setupLeadPin" type="password" inputmode="numeric" maxlength="6" placeholder="Leave blank for no PIN" /></div>
             <div class="field"><label>Other Members (Optional)</label><input id="setupOtherMembers" type="text" placeholder="Comma-separated, e.g., Sam, Maya" /></div>
             <div class="setting-row" style="margin-bottom:14px;">
               <div><p class="setting-title">Start with Game Version ON</p><p class="setting-desc">Points, Early Bird bonuses, and Board tab.</p></div>
@@ -1003,9 +1080,12 @@
         });
       }
 
+      const roomCode = await generateUniqueRoomCode();
+
       state = {
         ...defaultState(),
-        roomCode: generateRoomCode(),
+        roomCode,
+        leadCreatedAt: Date.now(),
         leadPinHash: pin ? await hashPin(pin) : '',
         members,
         activeMemberId: leadId,
@@ -1188,7 +1268,7 @@
             <button class="btn btn-primary" onclick="copyInviteLink()">Copy Invite Link</button>
             <button class="btn btn-secondary" onclick="shareInviteLink()">Share</button>
           </div>
-          <p class="setting-desc" style="margin-top:8px;">${cloudEnabled ? 'Anyone who opens the invite link can claim their profile and log tasks from their own phone.' : 'Local-only mode. Paste FIREBASE_CONFIG in index.html so the invite link works across phones.'}</p>
+          <p class="setting-desc" style="margin-top:8px;">Code belongs to Lead: <strong>${lead.name}</strong>. ${cloudEnabled ? 'Anyone who opens the invite link can claim their profile and log tasks from their own phone.' : 'Local-only mode. Paste FIREBASE_CONFIG in index.html so the invite link works across phones.'}</p>
         </div>
 
         <div class="profile-card">
@@ -1386,6 +1466,21 @@
         const task = state.tasks.find(t => t.id === taskId);
         if (task) { task.completed = false; task.completedAt = null; saveState(); render(); showToast('Task reopened'); }
       },
+      exportTaskToCalendar(taskId) {
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        const ics = buildTaskIcs(task);
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${task.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'task'}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Calendar invite ready');
+      },
       openTaskDrawer(taskId) {
         const task = state.tasks.find(t => t.id === taskId);
         if (!task) return;
@@ -1405,8 +1500,9 @@
             ${isLogOnly ? '' : `<div class="field"><label>Last Done</label><input id="editLastDone" type="date" value="${task.lastDone || ''}" /></div>`}
             <div class="field" style="${isLogOnly ? 'grid-column: 1 / -1;' : ''}"><label>Intended "Do By" Date</label><input id="editDueDate" type="date" value="${task.dueDate || ''}" /></div>
           </div>
-          <div style="display:flex;gap:8px;margin-top:8px;">
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="saveTaskEdits('${task.id}')">Save Changes</button>
+            <button class="btn btn-secondary" onclick="exportTaskToCalendar('${task.id}')">📅 Calendar</button>
             ${!task.completed && !loggedToday ? `<button class="btn btn-secondary" onclick="logFromDrawer('${task.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>` : loggedToday && !task.completed ? `<button class="btn btn-secondary" onclick="undoFromDrawer('${task.id}')">Undo Today</button>` : ''}
           </div>
           <button class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="deleteTask('${task.id}')">Delete Task</button>
