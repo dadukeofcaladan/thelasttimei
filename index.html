@@ -91,7 +91,7 @@
       gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 10px 5px 6px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -101,15 +101,26 @@
     }
 
     .avatar-dot {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .switch {
@@ -153,11 +164,93 @@
       overflow-y: auto;
     }
 
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .welcome-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .welcome-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .empty-state h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sort-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
     .chips-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       margin-bottom: 6px;
       scrollbar-width: none;
     }
@@ -165,12 +258,12 @@
 
     .chip {
       flex: 0 0 auto;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -183,12 +276,12 @@
     }
 
     .subcat-title {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin: 16px 0 8px 4px;
+      margin: 14px 0 8px 4px;
     }
 
     .task-card {
@@ -220,7 +313,7 @@
     }
 
     .task-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
@@ -229,9 +322,9 @@
     }
 
     .mode-pill {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -477,6 +570,14 @@
       margin-bottom: 6px;
       border: 3px solid var(--surface);
       box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .podium-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .podium-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 2px; }
@@ -568,6 +669,15 @@
       border-radius: 10px;
       padding: 9px 11px;
       margin-top: 8px;
+    }
+
+    .avatar-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .fab {
@@ -720,15 +830,16 @@
 <body>
   <div class="app-shell">
     <div id="toast" class="toast"></div>
+    <input id="avatarFileInput" type="file" accept="image/*" style="display:none;" onchange="handleAvatarSelected(event)" />
 
     <header class="header">
       <div class="header-top">
         <h1 class="brand">The Last Time I...</h1>
-        <div class="header-right">
+        <div id="headerRight" class="header-right">
           <div id="activePoints" class="points-badge">0 pts</div>
           <button class="member-pill" onclick="openMemberSwitcher()">
-            <span id="activeAvatar" class="avatar-dot">A</span>
-            <span id="activeName">Alex</span>
+            <span id="activeAvatar" class="avatar-dot">?</span>
+            <span id="activeName">You</span>
             <span>▾</span>
           </button>
         </div>
@@ -772,14 +883,14 @@
       <h2>Add a Task</h2>
       <div class="field">
         <label>Task Name</label>
-        <input id="newTitle" type="text" placeholder="e.g., Replace AC filter or Clean out hall closet" />
+        <input id="newTitle" type="text" placeholder="e.g., Replace AC filter or Oil change" />
       </div>
       <div class="field-row">
         <div class="field">
           <label>Division</label>
           <select id="newDivision">
-            <option>Vehicles</option>
             <option>Home & Living</option>
+            <option>Vehicles</option>
             <option>Finance & Bills</option>
             <option>Pets</option>
             <option>Work & Admin</option>
@@ -788,7 +899,7 @@
         </div>
         <div class="field">
           <label>Sub-category</label>
-          <input id="newSubcat" type="text" placeholder="e.g., Volvo, Bedroom" />
+          <input id="newSubcat" type="text" placeholder="e.g., Kitchen, Car" />
         </div>
       </div>
       <div class="field">
@@ -819,8 +930,8 @@
         <label>Day of Month (1–31)</label>
         <input id="newDayOfMonth" type="number" min="1" max="31" value="25" />
       </div>
-      <div id="newDueFields" class="field" style="display:none;">
-        <label id="newDueLabel">Target Due Date (Optional)</label>
+      <div class="field">
+        <label id="newDueLabel">Intended "Do By" Date (Optional)</label>
         <input id="newDueDate" type="date" />
       </div>
       <div class="field-row">
@@ -839,7 +950,7 @@
       </div>
       <div class="field">
         <label>Notes / Milestone</label>
-        <textarea id="newNotes" rows="2" placeholder="e.g., Schedule around 104k miles"></textarea>
+        <textarea id="newNotes" rows="2" placeholder="Optional details or reminders"></textarea>
       </div>
       <button class="btn btn-primary" style="width:100%;" onclick="saveNewTask()">Save Task</button>
     </div>
@@ -862,7 +973,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'the_last_time_i_v6';
+    const STORAGE_KEY = 'the_last_time_i_v8';
     const PALETTE = ['#6B8E78', '#C97A63', '#6B8299', '#D4A056', '#8E7899', '#5F8F8B'];
 
     function todayIsoStr() {
@@ -870,13 +981,12 @@
     }
 
     function defaultState() {
-      const now = Date.now();
-      const day = 86400000;
       return {
         activeTab: 'tasks',
         activeDivision: 'All',
-        activeMemberId: 'm1',
-        leadMemberId: 'm1',
+        sortMode: 'urgency',
+        activeMemberId: null,
+        leadMemberId: null,
         leadToolsEnabled: true,
         gamificationEnabled: true,
         showCompletedOneTime: false,
@@ -885,40 +995,10 @@
         historyMetric: 'points',
         historyMemberId: 'all',
         selectedBucketIdx: null,
-        familyGoal: 'Winner picks Friday night takeout & movie 🍕',
-        members: [
-          { id: 'm1', name: 'Alex', color: '#6B8E78' },
-          { id: 'm2', name: 'Alyssa', color: '#C97A63' },
-          { id: 'm3', name: 'Leo', color: '#6B8299' },
-          { id: 'm4', name: 'Maya', color: '#D4A056' }
-        ],
-        tasks: [
-          { id: 't1', title: 'Oil change', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-24', assignee: 'm1', basePoints: 50, notes: '98,850 miles — schedule a change when you get to 104k~' },
-          { id: 't2', title: 'Tire rotation', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-12', assignee: 'm1', basePoints: 30, notes: 'Done at Discount Tire' },
-          { id: 't3', title: 'Replaced wiper blades', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 12, everyUnit: 'months', lastDone: '2026-11-13', assignee: null, basePoints: 20, notes: '' },
-          { id: 't4', title: 'Filled car’s oil', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', dueDate: '', lastDone: '2026-12-22', assignee: 'm1', basePoints: 10, notes: 'Topped off oil level' },
-          { id: 't5', title: 'Tires filled', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', dueDate: '', lastDone: '2026-12-22', assignee: null, basePoints: 10, notes: 'Checked PSI on all four tires' },
-          { id: 't6', title: 'Car wash', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', dueDate: '2027-01-10', lastDone: '2026-11-13', assignee: null, basePoints: 15, notes: '' },
-          { id: 't7', title: 'Interior vacuum', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', dueDate: '', lastDone: '2026-11-13', assignee: 'm3', basePoints: 20, notes: '' },
-          { id: 't8', title: 'Wash bed sheets', division: 'Home & Living', subcat: 'Bedroom', mode: 'interval', everyNum: 4, everyUnit: 'weeks', lastDone: '2026-12-10', assignee: 'm2', basePoints: 25, notes: 'Warm cycle, extra rinse' },
-          { id: 't9', title: 'Replace AC filter', division: 'Home & Living', subcat: 'HVAC & Utility', mode: 'interval', everyNum: 90, everyUnit: 'days', lastDone: '2026-10-05', assignee: null, basePoints: 25, notes: 'Size 20x25x1 MERV 11' },
-          { id: 't10', title: 'Streaming bundle auto-bill', division: 'Finance & Bills', subcat: 'Subscriptions', mode: 'calendar', dayOfMonth: 25, lastDone: '2026-11-25', assignee: 'm2', basePoints: 15, notes: 'Auto-charged on the 25th every month' },
-          { id: 't11', title: 'Artie & Arcito monthly preventative', division: 'Pets', subcat: 'Health', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-02', assignee: 'm4', basePoints: 25, notes: 'Give with evening dinner' },
-          { id: 't12', title: 'Back up hard drives', division: 'Work & Admin', subcat: 'Tech', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-18', assignee: 'm1', basePoints: 25, notes: 'Sync archive folder to external SSD' },
-          { id: 't13', title: 'Drop off donation box', division: 'Home & Living', subcat: 'Errands', mode: 'one_time', dueDate: '2027-01-05', completed: false, completedAt: null, lastDone: '', assignee: null, basePoints: 40, notes: 'Trunk of the Volvo' }
-        ],
-        logs: [
-          { id: 'l1', taskId: 't4', taskTitle: 'Filled car’s oil', memberId: 'm1', points: 10, isEarly: false, timestamp: now - 5 * day, note: 'Topped off oil level' },
-          { id: 'l2', taskId: 't5', taskTitle: 'Tires filled', memberId: 'm1', points: 10, isEarly: false, timestamp: now - 5 * day, note: 'Checked PSI' },
-          { id: 'l3', taskId: 't12', taskTitle: 'Back up hard drives', memberId: 'm1', points: 30, isEarly: true, timestamp: now - 9 * day, note: 'Early Bird!' },
-          { id: 'l4', taskId: 't8', taskTitle: 'Wash bed sheets', memberId: 'm2', points: 30, isEarly: true, timestamp: now - 17 * day, note: 'Fresh linen day' },
-          { id: 'l5', taskId: 't7', taskTitle: 'Interior vacuum', memberId: 'm3', points: 20, isEarly: false, timestamp: now - 12 * day, note: 'Quick tidy' },
-          { id: 'l6', taskId: 't11', taskTitle: 'Artie & Arcito monthly preventative', memberId: 'm4', points: 30, isEarly: true, timestamp: now - 25 * day, note: 'Both took it easily' },
-          { id: 'l7', taskId: 't9', taskTitle: 'Replace AC filter', memberId: 'm3', points: 30, isEarly: true, timestamp: now - 39 * day, note: 'Swapped in 2 minutes' },
-          { id: 'l8', taskId: 't6', taskTitle: 'Car wash', memberId: 'm2', points: 15, isEarly: false, timestamp: now - 44 * day, note: 'Foam bath' },
-          { id: 'l9', taskId: 't1', taskTitle: 'Oil change', memberId: 'm1', points: 50, isEarly: false, timestamp: now - 78 * day, note: 'Full synthetic' },
-          { id: 'l10', taskId: 't8', taskTitle: 'Wash bed sheets', memberId: 'm4', points: 25, isEarly: true, timestamp: now - 108 * day, note: 'Helped fold too' }
-        ]
+        familyGoal: '',
+        members: [],
+        tasks: [],
+        logs: []
       };
     }
 
@@ -927,33 +1007,37 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-        const v5 = localStorage.getItem('the_last_time_i_v5');
-        if (v5) {
-          const parsed = JSON.parse(v5);
-          return {
-            ...defaultState(),
-            ...parsed,
-            leadMemberId: parsed.leadMemberId || parsed.activeMemberId || 'm1',
-            leadToolsEnabled: parsed.leadToolsEnabled !== false,
-            gamificationEnabled: parsed.gamificationEnabled !== false
-          };
-        }
+        if (raw) return { ...defaultState(), ...JSON.parse(raw) };
       } catch (e) {}
       return defaultState();
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage full — try a smaller profile photo.');
+      }
+    }
+
+    function needsOnboarding() {
+      return state.members.length === 0 || !state.activeMemberId;
     }
 
     function isCurrentMemberLead() {
-      return state.activeMemberId === state.leadMemberId;
+      return state.activeMemberId && state.activeMemberId === state.leadMemberId;
     }
 
     function getMember(id) {
-      if (!id) return { id: null, name: 'General', color: '#8C857B', isGeneral: true };
-      return state.members.find(m => m.id === id) || { id: null, name: 'General', color: '#8C857B', isGeneral: true };
+      if (!id) return { id: null, name: 'General', color: '#8C857B', isGeneral: true, avatar: null };
+      return state.members.find(m => m.id === id) || { id: null, name: 'General', color: '#8C857B', isGeneral: true, avatar: null };
+    }
+
+    function renderAvatarContent(member) {
+      if (member.avatar) {
+        return `<img src="${member.avatar}" alt="${member.name}" />`;
+      }
+      return member.name.charAt(0).toUpperCase();
     }
 
     function buildAssigneeOptions(selectedId) {
@@ -989,31 +1073,27 @@
       today.setHours(0, 0, 0, 0);
       const base = Number(task.basePoints) || (task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25);
 
-      if (task.mode === 'one_time') {
-        if (task.completed) {
-          return { label: 'Completed', cls: 'status-done', color: '#6B8E78', pct: 100, points: base, nextDueText: 'Archived' };
-        }
-        if (!task.dueDate) {
-          return { label: 'One-Time', cls: 'status-log', color: '#D4A056', pct: 50, points: base, nextDueText: 'No due date' };
-        }
+      if (task.mode === 'one_time' && task.completed) {
+        return { label: 'Completed', cls: 'status-done', color: '#6B8E78', pct: 100, points: base, nextDueText: 'Archived', diffDays: 999999 };
+      }
+
+      // If the user explicitly set a "Do By" date, prioritize it for urgency & display
+      if (task.dueDate) {
         const due = new Date(task.dueDate + 'T00:00:00');
         const diffDays = Math.round((due - today) / 86400000);
         const nextDueText = due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        if (diffDays < 0) return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: base, nextDueText };
-        if (diffDays <= 5) return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText };
-        return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: base, nextDueText };
+        if (diffDays < 0) return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText, diffDays };
+        if (diffDays === 0) return { label: 'Do today', cls: 'status-soon', color: '#D4A056', pct: 85, points: base, nextDueText, diffDays };
+        if (diffDays <= 5) return { label: `Do in ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 70, points: base, nextDueText, diffDays };
+        return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText, diffDays };
+      }
+
+      if (task.mode === 'one_time') {
+        return { label: 'One-Time', cls: 'status-log', color: '#D4A056', pct: 50, points: base, nextDueText: 'No do-by date', diffDays: 9999 };
       }
 
       if (task.mode === 'log_only') {
-        if (!task.dueDate) {
-          return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: base, nextDueText: 'No do-by date' };
-        }
-        const due = new Date(task.dueDate + 'T00:00:00');
-        const diffDays = Math.round((due - today) / 86400000);
-        const nextDueText = due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        if (diffDays < 0) return { label: `${Math.abs(diffDays)}d past do-by`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: base, nextDueText };
-        if (diffDays <= 5) return { label: diffDays === 0 ? 'Do today' : `Do in ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText };
-        return { label: `Do ${formatShortDate(task.dueDate)}`, cls: 'status-log', color: '#6B8299', pct: 40, points: base, nextDueText };
+        return { label: 'Log Only', cls: 'status-log', color: '#6B8299', pct: 100, points: base, nextDueText: 'No do-by date', diffDays: 10000 };
       }
 
       const last = task.lastDone ? new Date(task.lastDone + 'T00:00:00') : new Date(today);
@@ -1032,12 +1112,12 @@
       const nextDueText = nextDue.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
       if (diffDays < 0) {
-        return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText };
+        return { label: `${Math.abs(diffDays)}d overdue`, cls: 'status-overdue', color: '#C97A63', pct: 100, points: Math.max(5, Math.round(base * 0.5)), nextDueText, diffDays };
       }
       if (diffDays <= 5) {
-        return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText };
+        return { label: diffDays === 0 ? 'Due today' : `In ${diffDays}d`, cls: 'status-soon', color: '#D4A056', pct: 75, points: base, nextDueText, diffDays };
       }
-      return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText };
+      return { label: `In ${diffDays}d`, cls: 'status-fresh', color: '#6B8E78', pct: 30, points: Math.round(base * 1.2), nextDueText, diffDays };
     }
 
     function formatShortDate(dateStr) {
@@ -1058,6 +1138,50 @@
       const now = Date.now();
       const cutoff = period === 'week' ? now - 7 * 86400000 : period === 'month' ? now - 30 * 86400000 : 0;
       return state.logs.filter(l => l.memberId === memberId && l.timestamp >= cutoff && l.isEarly).length;
+    }
+
+    function triggerAvatarUpload() {
+      document.getElementById('avatarFileInput').click();
+    }
+
+    function handleAvatarSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const size = 160;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const active = state.members.find(m => m.id === state.activeMemberId);
+          if (active) {
+            active.avatar = dataUrl;
+            saveState();
+            render();
+            showToast('Profile picture updated!');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function removeAvatar() {
+      const active = state.members.find(m => m.id === state.activeMemberId);
+      if (!active) return;
+      active.avatar = null;
+      saveState();
+      render();
+      showToast('Profile picture removed');
     }
 
     function buildHistoryBuckets() {
@@ -1199,9 +1323,15 @@
     }
 
     function renderHeader() {
+      const onboarding = needsOnboarding();
+      document.getElementById('headerRight').style.display = onboarding ? 'none' : 'flex';
+      document.getElementById('bottomNav').style.display = onboarding ? 'none' : 'grid';
+      document.getElementById('fab').style.display = (!onboarding && state.activeTab === 'tasks') ? 'flex' : 'none';
+      if (onboarding) return;
+
       const active = getMember(state.activeMemberId);
       const av = document.getElementById('activeAvatar');
-      av.textContent = active.name.charAt(0).toUpperCase();
+      av.innerHTML = renderAvatarContent(active);
       av.style.background = active.color;
       document.getElementById('activeName').textContent = active.name;
 
@@ -1221,7 +1351,67 @@
       }
 
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
-      document.getElementById('fab').style.display = state.activeTab === 'tasks' ? 'flex' : 'none';
+    }
+
+    function renderOnboarding(container) {
+      container.innerHTML = `
+        <div class="welcome-card">
+          <div class="welcome-eyebrow">Welcome</div>
+          <h2 class="welcome-title">Let's get productive and stop guessing.</h2>
+          <p class="welcome-sub">Track what's coming up next—chores, bills, car maintenance, and one-off to-dos—solo or with your whole household.</p>
+
+          <div class="field">
+            <label>Your Name (Household Lead)</label>
+            <input id="setupLeadName" type="text" placeholder="e.g., Alex" />
+          </div>
+
+          <div class="field">
+            <label>Other Household Members (Optional)</label>
+            <input id="setupOtherMembers" type="text" placeholder="Comma-separated, e.g., Sam, Maya" />
+          </div>
+
+          <div class="setting-row" style="margin-bottom:14px;">
+            <div>
+              <p class="setting-title">Start with Game Version ON</p>
+              <p class="setting-desc">Points, Early Bird bonuses, and the Leaderboard tab.</p>
+            </div>
+            <button id="setupGameSwitch" class="switch active" style="border:none;cursor:pointer;" onclick="this.classList.toggle('active')" aria-label="Toggle Game Version"></button>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="completeOnboarding()">Get Started</button>
+        </div>
+      `;
+    }
+
+    function completeOnboarding() {
+      const leadName = document.getElementById('setupLeadName').value.trim();
+      if (!leadName) return showToast('Enter your name to get started');
+
+      const othersRaw = document.getElementById('setupOtherMembers').value.trim();
+      const gameOn = document.getElementById('setupGameSwitch').classList.contains('active');
+
+      const leadId = 'm' + Date.now();
+      const members = [{ id: leadId, name: leadName, color: PALETTE[0], avatar: null }];
+
+      if (othersRaw) {
+        othersRaw.split(',').map(s => s.trim()).filter(Boolean).forEach((name, idx) => {
+          members.push({
+            id: 'm' + (Date.now() + idx + 1),
+            name,
+            color: PALETTE[(idx + 1) % PALETTE.length],
+            avatar: null
+          });
+        });
+      }
+
+      state.members = members;
+      state.activeMemberId = leadId;
+      state.leadMemberId = leadId;
+      state.gamificationEnabled = gameOn;
+      state.activeTab = 'tasks';
+      saveState();
+      render();
+      showToast(`Welcome, ${leadName}! Add your first task.`);
     }
 
     function switchTab(tab) {
@@ -1235,6 +1425,12 @@
       render();
     }
 
+    function setSortMode(mode) {
+      state.sortMode = mode;
+      saveState();
+      render();
+    }
+
     function toggleArchiveView() {
       state.showCompletedOneTime = !state.showCompletedOneTime;
       saveState();
@@ -1244,14 +1440,79 @@
     function render() {
       renderHeader();
       const main = document.getElementById('mainContent');
+      if (needsOnboarding()) return renderOnboarding(main);
       if (state.activeTab === 'tasks') renderTasks(main);
       else if (state.activeTab === 'leaderboard') renderLeaderboard(main);
       else if (state.activeTab === 'activity') renderActivity(main);
       else renderProfile(main);
     }
 
+    function buildTaskCardHtml(t, canNudge) {
+      const st = getTaskStatus(t);
+      const assignee = getMember(t.assignee);
+      const loggedToday = isLoggedToday(t);
+      const modeLabel = t.mode === 'calendar'
+        ? `Day ${t.dayOfMonth}`
+        : t.mode === 'interval'
+          ? `Every ${t.everyNum} ${t.everyUnit}`
+          : t.mode === 'one_time'
+            ? 'One-Time'
+            : 'Log Only';
+      const dateLabel = t.completed
+        ? `Done ${formatShortDate(t.completedAt)}`
+        : t.dueDate
+          ? `Do by: ${formatShortDate(t.dueDate)}`
+          : t.mode === 'log_only'
+            ? 'No do-by date'
+            : `Last: ${formatShortDate(t.lastDone)}`;
+
+      const actionBtn = t.completed
+        ? `<button class="btn btn-secondary" style="flex:1;" onclick="reopenOneTimeTask('${t.id}')">Reopen Task</button>`
+        : loggedToday
+          ? `<button class="btn btn-logged" disabled>Logged Today ✓</button>
+             <button class="btn btn-secondary" onclick="undoTodayLog('${t.id}')">Undo</button>`
+          : `<button class="btn btn-primary" onclick="logTaskDone('${t.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>`;
+
+      return `
+        <div class="task-card ${t.completed ? 'done-card' : ''}" onclick="openTaskDrawer('${t.id}')">
+          <div class="task-top">
+            <div>
+              <div class="task-title">${t.title}</div>
+              <div class="task-meta">
+                <span class="mode-pill mode-${t.mode}">${modeLabel}</span>
+                <span>${dateLabel}</span>
+                <span class="owner-pill ${assignee.isGeneral ? 'general' : ''}">${assignee.isGeneral ? 'General' : assignee.name}</span>
+              </div>
+            </div>
+            <span class="status-pill ${st.cls}">${st.label}</span>
+          </div>
+          ${t.mode !== 'log_only' && !t.completed ? `
+            <div class="health-bar-bg">
+              <div class="health-bar-fill" style="width:${st.pct}%;background:${st.color};"></div>
+            </div>
+          ` : ''}
+          ${t.notes ? `<div class="task-note-preview">📝 ${t.notes}</div>` : ''}
+          <div class="task-actions" onclick="event.stopPropagation()">
+            ${actionBtn}
+            ${canNudge && !t.completed && !loggedToday ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
     function renderTasks(container) {
-      const divisions = ['All', 'General', 'One-Time', 'Vehicles', 'Home & Living', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
+      if (state.tasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3>Ready to get productive?</h3>
+            <p>You have a clean slate. Add your first recurring chore, bill, vehicle task, or one-time to-do to see what's coming up next.</p>
+            <button class="btn btn-primary" style="width:100%;" onclick="openAddTaskModal()">+ Add Your First Task</button>
+          </div>
+        `;
+        return;
+      }
+
+      const divisions = ['All', 'General', 'One-Time', 'Home & Living', 'Vehicles', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
       const chipsHtml = divisions.map(d =>
         `<button class="chip ${state.activeDivision === d ? 'active' : ''}" onclick="setDivision('${d}')">${d}</button>`
       ).join('');
@@ -1267,73 +1528,59 @@
         return t.division === state.activeDivision;
       });
 
-      const groups = {};
-      filtered.forEach(t => {
-        const key = `${t.division} · ${t.subcat || 'General'}`;
-        if (!groups[key]) groups[key] = [];
-        groups[key].push(t);
-      });
+      const sorted = [...filtered].sort((a, b) => getTaskStatus(a).diffDays - getTaskStatus(b).diffDays);
 
       let listHtml = '';
-      Object.keys(groups).forEach(key => {
-        listHtml += `<div class="subcat-title">${key}</div>`;
-        groups[key].forEach(t => {
-          const st = getTaskStatus(t);
-          const assignee = getMember(t.assignee);
-          const loggedToday = isLoggedToday(t);
-          const modeLabel = t.mode === 'calendar'
-            ? `Day ${t.dayOfMonth}`
-            : t.mode === 'interval'
-              ? `Every ${t.everyNum} ${t.everyUnit}`
-              : t.mode === 'one_time'
-                ? 'One-Time'
-                : 'Log Only';
-          const dateLabel = t.mode === 'one_time'
-            ? (t.completed ? `Done ${formatShortDate(t.completedAt)}` : `Due: ${formatShortDate(t.dueDate)}`)
-            : t.mode === 'log_only'
-              ? (t.dueDate ? `Do by: ${formatShortDate(t.dueDate)}` : 'No do-by date')
-              : `Last: ${formatShortDate(t.lastDone)}`;
+      if (state.sortMode === 'urgency') {
+        const overdue = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays < 0);
+        const soon = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 0 && getTaskStatus(t).diffDays <= 5);
+        const upcoming = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays > 5 && getTaskStatus(t).diffDays < 9000);
+        const unscheduled = sorted.filter(t => !t.completed && getTaskStatus(t).diffDays >= 9000);
+        const done = sorted.filter(t => t.completed);
 
-          const actionBtn = t.completed
-            ? `<button class="btn btn-secondary" style="flex:1;" onclick="reopenOneTimeTask('${t.id}')">Reopen Task</button>`
-            : loggedToday
-              ? `<button class="btn btn-logged" disabled>Logged Today ✓</button>
-                 <button class="btn btn-secondary" onclick="undoTodayLog('${t.id}')">Undo</button>`
-              : `<button class="btn btn-primary" onclick="logTaskDone('${t.id}')">Log Done${state.gamificationEnabled ? ` (+${st.points})` : ''}</button>`;
-
-          listHtml += `
-            <div class="task-card ${t.completed ? 'done-card' : ''}" onclick="openTaskDrawer('${t.id}')">
-              <div class="task-top">
-                <div>
-                  <div class="task-title">${t.title}</div>
-                  <div class="task-meta">
-                    <span class="mode-pill mode-${t.mode}">${modeLabel}</span>
-                    <span>${dateLabel}</span>
-                    <span class="owner-pill ${assignee.isGeneral ? 'general' : ''}">${assignee.isGeneral ? 'General · Up for grabs' : assignee.name}</span>
-                  </div>
-                </div>
-                <span class="status-pill ${st.cls}">${st.label}</span>
-              </div>
-              ${t.mode !== 'log_only' && !t.completed ? `
-                <div class="health-bar-bg">
-                  <div class="health-bar-fill" style="width:${st.pct}%;background:${st.color};"></div>
-                </div>
-              ` : ''}
-              ${t.notes ? `<div class="task-note-preview">📝 ${t.notes}</div>` : ''}
-              <div class="task-actions" onclick="event.stopPropagation()">
-                ${actionBtn}
-                ${canNudge && !t.completed && !loggedToday ? `<button class="btn btn-nudge" onclick="sendGentleNudge('${t.id}')">Gentle Nudge</button>` : ''}
-              </div>
-            </div>
-          `;
+        if (overdue.length) listHtml += `<div class="subcat-title">Overdue (${overdue.length})</div>` + overdue.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        if (soon.length) listHtml += `<div class="subcat-title">Up Next · Next 5 Days (${soon.length})</div>` + soon.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        if (upcoming.length) listHtml += `<div class="subcat-title">Coming Up (${upcoming.length})</div>` + upcoming.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        if (unscheduled.length) listHtml += `<div class="subcat-title">No Date Set (${unscheduled.length})</div>` + unscheduled.map(t => buildTaskCardHtml(t, canNudge)).join('');
+        if (done.length) listHtml += `<div class="subcat-title">Completed (${done.length})</div>` + done.map(t => buildTaskCardHtml(t, canNudge)).join('');
+      } else if (state.sortMode === 'category') {
+        const groups = {};
+        sorted.forEach(t => {
+          const key = `${t.division} · ${t.subcat || 'General'}`;
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(t);
         });
-      });
+        Object.keys(groups).forEach(key => {
+          listHtml += `<div class="subcat-title">${key}</div>` + groups[key].map(t => buildTaskCardHtml(t, canNudge)).join('');
+        });
+      } else {
+        const groups = {};
+        sorted.forEach(t => {
+          const owner = getMember(t.assignee).name;
+          if (!groups[owner]) groups[owner] = [];
+          groups[owner].push(t);
+        });
+        Object.keys(groups).forEach(owner => {
+          listHtml += `<div class="subcat-title">${owner}</div>` + groups[owner].map(t => buildTaskCardHtml(t, canNudge)).join('');
+        });
+      }
+
+      const sortBar = `
+        <div class="sort-bar">
+          <span class="sort-label">Organize By</span>
+          <select class="sort-select" onchange="setSortMode(this.value)">
+            <option value="urgency" ${state.sortMode === 'urgency' ? 'selected' : ''}>Most Pressing</option>
+            <option value="category" ${state.sortMode === 'category' ? 'selected' : ''}>Category / Type</option>
+            <option value="person" ${state.sortMode === 'person' ? 'selected' : ''}>Person</option>
+          </select>
+        </div>
+      `;
 
       const archiveBtn = completedCount > 0
         ? `<button class="btn archive-toggle" onclick="toggleArchiveView()">${state.showCompletedOneTime ? 'Hide' : 'Show'} Completed One-Time Tasks (${completedCount})</button>`
         : '';
 
-      container.innerHTML = `<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks here yet. Tap + to add one!</p>'}${archiveBtn}`;
+      container.innerHTML = `${sortBar}<div class="chips-row">${chipsHtml}</div>${listHtml || '<p style="text-align:center;color:var(--text-muted);margin-top:32px;">No tasks in this view yet. Tap + to add one!</p>'}${archiveBtn}`;
     }
 
     function renderLeaderboard(container) {
@@ -1350,19 +1597,19 @@
       const podiumHtml = `
         <div class="podium">
           ${second ? `<div class="podium-spot rank-2">
-            <div class="podium-avatar" style="background:${second.color}">${second.name[0]}</div>
+            <div class="podium-avatar" style="background:${second.color}">${renderAvatarContent(second)}</div>
             <div class="podium-name">${second.name}</div>
             <div class="podium-pts">${second.pts} pts</div>
             <div class="podium-block">2</div>
           </div>` : ''}
           ${first ? `<div class="podium-spot rank-1">
-            <div class="podium-avatar" style="background:${first.color}">${first.name[0]}</div>
+            <div class="podium-avatar" style="background:${first.color}">${renderAvatarContent(first)}</div>
             <div class="podium-name">${first.name}</div>
             <div class="podium-pts">${first.pts} pts</div>
             <div class="podium-block">1</div>
           </div>` : ''}
           ${third ? `<div class="podium-spot rank-3">
-            <div class="podium-avatar" style="background:${third.color}">${third.name[0]}</div>
+            <div class="podium-avatar" style="background:${third.color}">${renderAvatarContent(third)}</div>
             <div class="podium-name">${third.name}</div>
             <div class="podium-pts">${third.pts} pts</div>
             <div class="podium-block">3</div>
@@ -1373,7 +1620,7 @@
       const rowsHtml = ranked.map((m, idx) => `
         <div class="rank-row">
           <div class="rank-num">#${idx + 1}</div>
-          <div class="avatar-dot" style="background:${m.color};width:32px;height:32px;font-size:0.85rem;">${m.name[0]}</div>
+          <div class="avatar-dot" style="background:${m.color};width:32px;height:32px;font-size:0.85rem;">${renderAvatarContent(m)}</div>
           <div class="rank-info">
             <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
             <div class="rank-sub">${m.early} Early Bird bonus${m.early === 1 ? '' : 'es'}</div>
@@ -1394,7 +1641,7 @@
             <div class="goal-label">Family Goal / Reward</div>
             ${canEditGoal ? `<button class="btn btn-secondary" style="padding:4px 8px;font-size:0.72rem;" onclick="editGoal()">Edit</button>` : ''}
           </div>
-          <p class="goal-text">${state.familyGoal}</p>
+          <p class="goal-text">${state.familyGoal || (canEditGoal ? 'Tap Edit to set a household reward!' : 'No goal set yet.')}</p>
         </div>
         ${podiumHtml}
         ${rowsHtml}
@@ -1410,7 +1657,7 @@
     function editGoal() {
       if (!isCurrentMemberLead()) return showToast('Only the Household Lead can edit the goal.');
       const next = prompt('Update Family Goal / Reward:', state.familyGoal);
-      if (next && next.trim()) {
+      if (next !== null) {
         state.familyGoal = next.trim();
         saveState();
         render();
@@ -1425,7 +1672,7 @@
         const dt = new Date(l.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
         return `
           <div class="activity-item">
-            <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${m.name[0]}</div>
+            <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${renderAvatarContent(m)}</div>
             <div class="activity-body">
               <p class="activity-title"><strong>${m.name}</strong> completed <strong>${l.taskTitle}</strong> ${state.gamificationEnabled ? `<span style="color:var(--sage);font-weight:700;">+${l.points}</span>` : ''}</p>
               <div class="activity-time">${dt}</div>
@@ -1435,7 +1682,12 @@
         `;
       }).join('');
 
-      container.innerHTML = html || '<p style="text-align:center;color:var(--text-muted);">No activity yet.</p>';
+      container.innerHTML = html || `
+        <div class="empty-state">
+          <h3>No activity yet</h3>
+          <p>When you log a task as done, it will show up here so the whole household stays in sync.</p>
+        </div>
+      `;
     }
 
     function renderProfile(container) {
@@ -1450,12 +1702,16 @@
       container.innerHTML = `
         <div class="profile-card">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div class="avatar-dot" style="background:${active.color};width:44px;height:44px;font-size:1.1rem;">${active.name[0]}</div>
+            <div class="avatar-dot" style="background:${active.color};width:52px;height:52px;font-size:1.25rem;">${renderAvatarContent(active)}</div>
             <div style="flex:1;">
               <div style="font-weight:700;font-size:1rem;">${active.name}${isLead ? '<span class="lead-badge">Lead</span>' : ''}</div>
               <div style="font-size:0.78rem;color:var(--text-muted);">${state.gamificationEnabled ? `${getMemberPoints(active.id, 'all')} pts all-time · ` : ''}Current Lead: ${lead.name}</div>
             </div>
             <button class="btn btn-secondary" onclick="openMemberSwitcher()">Switch</button>
+          </div>
+          <div class="avatar-upload-row">
+            <button class="btn btn-secondary" style="flex:1;" onclick="triggerAvatarUpload()">Upload Profile Picture</button>
+            ${active.avatar ? `<button class="btn btn-danger" onclick="removeAvatar()">Remove</button>` : ''}
           </div>
         </div>
 
@@ -1490,7 +1746,7 @@
           <h3 class="chart-title" style="margin-bottom:10px;">Family Members</h3>
           ${state.members.map(m => `
             <div class="rank-row" style="margin-bottom:6px;">
-              <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${m.name[0]}</div>
+              <div class="avatar-dot" style="background:${m.color};width:30px;height:30px;font-size:0.8rem;">${renderAvatarContent(m)}</div>
               <div class="rank-info">
                 <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
               </div>
@@ -1505,7 +1761,7 @@
           </div>
         </div>
 
-        <button class="reset-link" onclick="resetDemoData()">Reset Demo Data</button>
+        <button class="reset-link" onclick="resetAppData()">Start Over / Wipe App Data</button>
       `;
     }
 
@@ -1614,14 +1870,13 @@
       const st = getTaskStatus(task);
       const defaultBase = task.mode === 'one_time' || task.mode === 'log_only' ? 10 : 25;
       const isLogOnly = task.mode === 'log_only';
-      const supportsDue = task.mode === 'one_time' || isLogOnly;
       const loggedToday = isLoggedToday(task);
 
       document.getElementById('taskDrawerBody').innerHTML = `
         <h2>${task.title}</h2>
         <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;">
           <span class="status-pill ${st.cls}">${st.label}</span>
-          <span style="font-size:0.8rem;color:var(--text-muted);">${isLogOnly ? 'Do by' : 'Next'}: ${st.nextDueText}</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">${task.dueDate ? 'Do by' : 'Next'}: ${st.nextDueText}</span>
         </div>
         <div class="field">
           <label>Notes / Details</label>
@@ -1647,8 +1902,8 @@
             </div>
           `}
           <div class="field" style="${isLogOnly ? 'grid-column: 1 / -1;' : ''}">
-            <label>${isLogOnly ? 'Do By Date (Optional)' : 'Due Date (One-Time)'}</label>
-            <input id="editDueDate" type="date" value="${task.dueDate || ''}" ${!supportsDue ? 'disabled' : ''} />
+            <label>Intended "Do By" Date</label>
+            <input id="editDueDate" type="date" value="${task.dueDate || ''}" />
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:8px;">
@@ -1675,7 +1930,7 @@
       const lastDoneEl = document.getElementById('editLastDone');
       if (lastDoneEl) task.lastDone = lastDoneEl.value;
       const dueEl = document.getElementById('editDueDate');
-      if (dueEl && !dueEl.disabled) task.dueDate = dueEl.value;
+      if (dueEl) task.dueDate = dueEl.value;
       saveState();
       document.getElementById('taskOverlay').classList.remove('open');
       render();
@@ -1717,9 +1972,7 @@
       const isLogOnly = mode === 'log_only';
       document.getElementById('newIntervalFields').style.display = mode === 'interval' ? 'grid' : 'none';
       document.getElementById('newCalendarFields').style.display = mode === 'calendar' ? 'block' : 'none';
-      document.getElementById('newDueFields').style.display = (mode === 'one_time' || isLogOnly) ? 'block' : 'none';
       document.getElementById('newLastDoneField').style.display = isLogOnly ? 'none' : 'block';
-      document.getElementById('newDueLabel').textContent = isLogOnly ? 'Do By Date (Optional)' : 'Target Due Date (Optional)';
     }
 
     function saveNewTask() {
@@ -1759,7 +2012,7 @@
     function openMemberSwitcher() {
       document.getElementById('memberList').innerHTML = state.members.map(m => `
         <div class="rank-row" style="cursor:pointer;" onclick="selectMember('${m.id}')">
-          <div class="avatar-dot" style="background:${m.color};width:34px;height:34px;font-size:0.9rem;">${m.name[0]}</div>
+          <div class="avatar-dot" style="background:${m.color};width:34px;height:34px;font-size:0.9rem;">${renderAvatarContent(m)}</div>
           <div class="rank-info">
             <div class="rank-name">${m.name}${m.id === state.leadMemberId ? '<span class="lead-badge">Lead</span>' : ''}</div>
             ${state.gamificationEnabled ? `<div class="rank-sub">${getMemberPoints(m.id, 'all')} pts all-time</div>` : ''}
@@ -1783,7 +2036,8 @@
       state.members.push({
         id: 'm' + Date.now(),
         name,
-        color: PALETTE[state.members.length % PALETTE.length]
+        color: PALETTE[state.members.length % PALETTE.length],
+        avatar: null
       });
       document.getElementById('addMemberName').value = '';
       saveState();
@@ -1799,7 +2053,8 @@
       state.members.push({
         id: 'm' + Date.now(),
         name,
-        color: PALETTE[state.members.length % PALETTE.length]
+        color: PALETTE[state.members.length % PALETTE.length],
+        avatar: null
       });
       input.value = '';
       saveState();
@@ -1811,12 +2066,12 @@
       if (e.target.id === id) document.getElementById(id).classList.remove('open');
     }
 
-    function resetDemoData() {
-      if (!confirm('Reset all tasks, points, and logs to demo data?')) return;
+    function resetAppData() {
+      if (!confirm('Wipe all members, tasks, and activity logs and start over?')) return;
       state = defaultState();
       saveState();
       render();
-      showToast('Demo data reset');
+      showToast('App reset to fresh start');
     }
 
     render();
