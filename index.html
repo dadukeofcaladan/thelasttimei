@@ -54,7 +54,6 @@
       box-shadow: 0 0 40px rgba(45, 42, 38, 0.08);
     }
 
-    /* Header */
     .header {
       padding: 16px 18px 12px;
       background: var(--bg);
@@ -160,14 +159,12 @@
       border-radius: 999px;
     }
 
-    /* Main Content */
     .main {
       flex: 1;
       padding: 14px 16px 96px;
       overflow-y: auto;
     }
 
-    /* Chips */
     .chips-row {
       display: flex;
       gap: 8px;
@@ -197,7 +194,6 @@
       border-color: var(--text);
     }
 
-    /* Section Header */
     .subcat-title {
       font-size: 0.76rem;
       font-weight: 700;
@@ -207,7 +203,6 @@
       margin: 16px 0 8px 4px;
     }
 
-    /* Task Cards */
     .task-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -256,6 +251,21 @@
     .mode-calendar { background: var(--slate-soft); color: var(--slate); }
     .mode-interval { background: var(--sage-soft); color: var(--sage); }
     .mode-log_only { background: var(--surface-soft); color: var(--text-muted); }
+
+    .owner-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .owner-pill.general {
+      background: #EFECE6;
+      color: #5C564E;
+      border: 1px dashed #C7BFB3;
+    }
 
     .status-pill {
       font-size: 0.72rem;
@@ -323,7 +333,6 @@
     .btn-nudge { background: var(--amber-soft); color: #9C6921; }
     .btn-danger { background: var(--terra-soft); color: var(--terra); }
 
-    /* Leaderboard */
     .period-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -406,18 +415,8 @@
       box-shadow: var(--shadow);
     }
 
-    .podium-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .podium-pts {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
+    .podium-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 2px; }
+    .podium-pts { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
 
     .podium-block {
       width: 100%;
@@ -446,18 +445,11 @@
       gap: 12px;
     }
 
-    .rank-num {
-      font-weight: 700;
-      color: var(--text-muted);
-      width: 22px;
-      text-align: center;
-    }
-
+    .rank-num { font-weight: 700; color: var(--text-muted); width: 22px; text-align: center; }
     .rank-info { flex: 1; }
     .rank-name { font-weight: 700; font-size: 0.92rem; }
     .rank-sub { font-size: 0.75rem; color: var(--text-muted); }
 
-    /* Activity */
     .activity-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -481,7 +473,6 @@
       color: var(--text);
     }
 
-    /* FAB & Bottom Nav */
     .fab {
       position: fixed;
       bottom: 78px;
@@ -532,7 +523,6 @@
     .nav-btn.active { color: var(--sage); }
     .nav-icon { font-size: 1.15rem; }
 
-    /* Modal / Drawer */
     .overlay {
       position: fixed;
       inset: 0;
@@ -598,7 +588,6 @@
       gap: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -673,7 +662,6 @@
     </nav>
   </div>
 
-  <!-- Task Detail / Edit Drawer -->
   <div id="taskOverlay" class="overlay" onclick="closeOverlayOnBg(event, 'taskOverlay')">
     <div class="drawer">
       <div class="drawer-handle"></div>
@@ -681,7 +669,6 @@
     </div>
   </div>
 
-  <!-- Add Task Modal -->
   <div id="addOverlay" class="overlay" onclick="closeOverlayOnBg(event, 'addOverlay')">
     <div class="drawer">
       <div class="drawer-handle"></div>
@@ -752,7 +739,6 @@
     </div>
   </div>
 
-  <!-- Member Switcher / Add Member Modal -->
   <div id="memberOverlay" class="overlay" onclick="closeOverlayOnBg(event, 'memberOverlay')">
     <div class="drawer">
       <div class="drawer-handle"></div>
@@ -790,146 +776,18 @@
           { id: 'm4', name: 'Maya', color: '#D4A056', role: 'member' }
         ],
         tasks: [
-          // Volvo list
-          {
-            id: 't1',
-            title: 'Oil change',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'interval',
-            everyNum: 6,
-            everyUnit: 'months',
-            lastDone: '2025-11-24',
-            assignee: 'm1',
-            notes: '98,850 miles — schedule a change when you get to 104k~'
-          },
-          {
-            id: 't2',
-            title: 'Tire rotation',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'interval',
-            everyNum: 6,
-            everyUnit: 'months',
-            lastDone: '2025-11-12',
-            assignee: 'm1',
-            notes: 'Done at Discount Tire'
-          },
-          {
-            id: 't3',
-            title: 'Replaced wiper blades',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'interval',
-            everyNum: 12,
-            everyUnit: 'months',
-            lastDone: '2026-11-13',
-            assignee: 'm1',
-            notes: ''
-          },
-          {
-            id: 't4',
-            title: 'Filled car’s oil',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'log_only',
-            lastDone: '2026-12-22',
-            assignee: 'm1',
-            notes: 'Topped off oil level'
-          },
-          {
-            id: 't5',
-            title: 'Tires filled',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'log_only',
-            lastDone: '2026-12-22',
-            assignee: 'm1',
-            notes: 'Checked PSI on all four tires'
-          },
-          {
-            id: 't6',
-            title: 'Car wash',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'log_only',
-            lastDone: '2026-11-13',
-            assignee: 'm2',
-            notes: ''
-          },
-          {
-            id: 't7',
-            title: 'Interior vacuum',
-            division: 'Vehicles',
-            subcat: 'Volvo',
-            mode: 'log_only',
-            lastDone: '2026-11-13',
-            assignee: 'm3',
-            notes: ''
-          },
-          // Home & Living
-          {
-            id: 't8',
-            title: 'Wash bed sheets',
-            division: 'Home & Living',
-            subcat: 'Bedroom',
-            mode: 'interval',
-            everyNum: 4,
-            everyUnit: 'weeks',
-            lastDone: '2026-12-10',
-            assignee: 'm2',
-            notes: 'Warm cycle, extra rinse'
-          },
-          {
-            id: 't9',
-            title: 'Replace AC filter',
-            division: 'Home & Living',
-            subcat: 'HVAC & Utility',
-            mode: 'interval',
-            everyNum: 90,
-            everyUnit: 'days',
-            lastDone: '2026-10-05',
-            assignee: 'm1',
-            notes: 'Size 20x25x1 MERV 11'
-          },
-          // Finance & Bills
-          {
-            id: 't10',
-            title: 'Streaming bundle auto-bill',
-            division: 'Finance & Bills',
-            subcat: 'Subscriptions',
-            mode: 'calendar',
-            dayOfMonth: 25,
-            lastDone: '2026-11-25',
-            assignee: 'm2',
-            notes: 'Auto-charged on the 25th every month'
-          },
-          // Pets
-          {
-            id: 't11',
-            title: 'Artie & Arcito monthly preventative',
-            division: 'Pets',
-            subcat: 'Health',
-            mode: 'interval',
-            everyNum: 30,
-            everyUnit: 'days',
-            lastDone: '2026-12-02',
-            assignee: 'm4',
-            notes: 'Give with evening dinner'
-          },
-          // Work & Admin
-          {
-            id: 't12',
-            title: 'Back up hard drives',
-            division: 'Work & Admin',
-            subcat: 'Tech',
-            mode: 'interval',
-            everyNum: 30,
-            everyUnit: 'days',
-            lastDone: '2026-12-18',
-            assignee: 'm1',
-            notes: 'Sync archive folder to external SSD'
-          }
+          { id: 't1', title: 'Oil change', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-24', assignee: 'm1', notes: '98,850 miles — schedule a change when you get to 104k~' },
+          { id: 't2', title: 'Tire rotation', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 6, everyUnit: 'months', lastDone: '2025-11-12', assignee: 'm1', notes: 'Done at Discount Tire' },
+          { id: 't3', title: 'Replaced wiper blades', division: 'Vehicles', subcat: 'Volvo', mode: 'interval', everyNum: 12, everyUnit: 'months', lastDone: '2026-11-13', assignee: null, notes: '' },
+          { id: 't4', title: 'Filled car’s oil', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: 'm1', notes: 'Topped off oil level' },
+          { id: 't5', title: 'Tires filled', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-12-22', assignee: null, notes: 'Checked PSI on all four tires' },
+          { id: 't6', title: 'Car wash', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: null, notes: '' },
+          { id: 't7', title: 'Interior vacuum', division: 'Vehicles', subcat: 'Volvo', mode: 'log_only', lastDone: '2026-11-13', assignee: 'm3', notes: '' },
+          { id: 't8', title: 'Wash bed sheets', division: 'Home & Living', subcat: 'Bedroom', mode: 'interval', everyNum: 4, everyUnit: 'weeks', lastDone: '2026-12-10', assignee: 'm2', notes: 'Warm cycle, extra rinse' },
+          { id: 't9', title: 'Replace AC filter', division: 'Home & Living', subcat: 'HVAC & Utility', mode: 'interval', everyNum: 90, everyUnit: 'days', lastDone: '2026-10-05', assignee: null, notes: 'Size 20x25x1 MERV 11' },
+          { id: 't10', title: 'Streaming bundle auto-bill', division: 'Finance & Bills', subcat: 'Subscriptions', mode: 'calendar', dayOfMonth: 25, lastDone: '2026-11-25', assignee: 'm2', notes: 'Auto-charged on the 25th every month' },
+          { id: 't11', title: 'Artie & Arcito monthly preventative', division: 'Pets', subcat: 'Health', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-02', assignee: 'm4', notes: 'Give with evening dinner' },
+          { id: 't12', title: 'Back up hard drives', division: 'Work & Admin', subcat: 'Tech', mode: 'interval', everyNum: 30, everyUnit: 'days', lastDone: '2026-12-18', assignee: 'm1', notes: 'Sync archive folder to external SSD' }
         ],
         logs: [
           { id: 'l1', taskId: 't4', taskTitle: 'Filled car’s oil', memberId: 'm1', points: 5, timestamp: now - 5 * day, note: 'Topped off oil level' },
@@ -957,7 +815,16 @@
     }
 
     function getMember(id) {
-      return state.members.find(m => m.id === id) || state.members[0];
+      if (!id) return { id: null, name: 'General', color: '#8C857B', isGeneral: true };
+      return state.members.find(m => m.id === id) || { id: null, name: 'General', color: '#8C857B', isGeneral: true };
+    }
+
+    function buildAssigneeOptions(selectedId) {
+      const generalSelected = !selectedId ? 'selected' : '';
+      const memberOpts = state.members.map(m =>
+        `<option value="${m.id}" ${m.id === selectedId ? 'selected' : ''}>${m.name}</option>`
+      ).join('');
+      return `<option value="" ${generalSelected}>General (Up for grabs)</option>${memberOpts}`;
     }
 
     function showToast(msg) {
@@ -1068,14 +935,16 @@
     }
 
     function renderTasks(container) {
-      const divisions = ['All', 'Vehicles', 'Home & Living', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
+      const divisions = ['All', 'General', 'Vehicles', 'Home & Living', 'Finance & Bills', 'Pets', 'Work & Admin', 'Health & Personal'];
       const chipsHtml = divisions.map(d =>
         `<button class="chip ${state.activeDivision === d ? 'active' : ''}" onclick="setDivision('${d}')">${d}</button>`
       ).join('');
 
       const filtered = state.activeDivision === 'All'
         ? state.tasks
-        : state.tasks.filter(t => t.division === state.activeDivision);
+        : state.activeDivision === 'General'
+          ? state.tasks.filter(t => !t.assignee)
+          : state.tasks.filter(t => t.division === state.activeDivision);
 
       const groups = {};
       filtered.forEach(t => {
@@ -1099,7 +968,7 @@
                   <div class="task-meta">
                     <span class="mode-pill mode-${t.mode}">${modeLabel}</span>
                     <span>Last: ${formatShortDate(t.lastDone)}</span>
-                    <span>· ${assignee.name}</span>
+                    <span class="owner-pill ${assignee.isGeneral ? 'general' : ''}">${assignee.isGeneral ? 'General · Up for grabs' : assignee.name}</span>
                   </div>
                 </div>
                 <span class="status-pill ${st.cls}">${st.label}</span>
@@ -1227,7 +1096,7 @@
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       const st = getTaskStatus(task);
-      const active = getMember(state.activeMemberId);
+      const active = state.members.find(m => m.id === state.activeMemberId) || state.members[0];
       const todayIso = new Date().toISOString().split('T')[0];
       task.lastDone = todayIso;
       if (customNote.trim()) task.notes = customNote.trim();
@@ -1244,22 +1113,20 @@
 
       saveState();
       render();
-      showToast(`Nice! +${st.points} pts for ${active.name}`);
+      showToast(`Nice! +${st.points} pts credited to ${active.name}`);
     }
 
     function sendGentleNudge(taskId) {
       const task = state.tasks.find(t => t.id === taskId);
       const assignee = getMember(task.assignee);
-      showToast(`Gentle nudge sent to ${assignee.name} for "${task.title}"`);
+      const targetLabel = assignee.isGeneral ? 'the household (General)' : assignee.name;
+      showToast(`Gentle nudge sent to ${targetLabel} for "${task.title}"`);
     }
 
     function openTaskDrawer(taskId) {
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
       const st = getTaskStatus(task);
-      const memberOptions = state.members.map(m =>
-        `<option value="${m.id}" ${m.id === task.assignee ? 'selected' : ''}>${m.name}</option>`
-      ).join('');
 
       document.getElementById('taskDrawerBody').innerHTML = `
         <h2>${task.title}</h2>
@@ -1274,7 +1141,7 @@
         <div class="field-row">
           <div class="field">
             <label>Assigned To</label>
-            <select id="editAssignee">${memberOptions}</select>
+            <select id="editAssignee">${buildAssigneeOptions(task.assignee)}</select>
           </div>
           <div class="field">
             <label>Last Done</label>
@@ -1293,7 +1160,8 @@
     function saveTaskEdits(taskId) {
       const task = state.tasks.find(t => t.id === taskId);
       task.notes = document.getElementById('editNote').value.trim();
-      task.assignee = document.getElementById('editAssignee').value;
+      const rawAssignee = document.getElementById('editAssignee').value;
+      task.assignee = rawAssignee || null;
       task.lastDone = document.getElementById('editLastDone').value;
       saveState();
       document.getElementById('taskOverlay').classList.remove('open');
@@ -1318,9 +1186,7 @@
 
     function openAddTaskModal() {
       document.getElementById('newLastDone').value = new Date().toISOString().split('T')[0];
-      document.getElementById('newAssignee').innerHTML = state.members.map(m =>
-        `<option value="${m.id}">${m.name}</option>`
-      ).join('');
+      document.getElementById('newAssignee').innerHTML = buildAssigneeOptions(null);
       document.getElementById('addOverlay').classList.add('open');
     }
 
@@ -1334,6 +1200,7 @@
       const title = document.getElementById('newTitle').value.trim();
       if (!title) return showToast('Enter a task name');
       const mode = document.getElementById('newMode').value;
+      const rawAssignee = document.getElementById('newAssignee').value;
       state.tasks.unshift({
         id: 't' + Date.now(),
         title,
@@ -1343,7 +1210,7 @@
         everyNum: Number(document.getElementById('newEveryNum').value) || 30,
         everyUnit: document.getElementById('newEveryUnit').value,
         dayOfMonth: Number(document.getElementById('newDayOfMonth').value) || 1,
-        assignee: document.getElementById('newAssignee').value,
+        assignee: rawAssignee || null,
         lastDone: document.getElementById('newLastDone').value,
         notes: document.getElementById('newNotes').value.trim()
       });
